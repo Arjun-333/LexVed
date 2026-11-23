@@ -11,6 +11,7 @@ import WelcomeHero from "../components/WelcomeHero";
 import ChatHistory, { Message } from "../components/ChatHistory";
 import InputBar from "../components/InputBar";
 import ModelWheel from "../components/ModelWheel";
+import { SpiralAnimation } from "@/components/ui/spiral-animation";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000";
 
@@ -478,51 +479,12 @@ function Dashboard() {
                   animate={{ opacity: 1 }}
                   className="flex-1 flex flex-col overflow-hidden relative z-10"
                 >
-                  <ChatHistory messages={messages} onCitationClick={handleCitationClick} />
-
-                  {isTyping && (
-                    <div className="max-w-[720px] mx-auto w-full px-6 py-3">
-                      <div
-                        className="flex gap-3 p-4 rounded-xl border animate-pulse"
-                        style={{
-                          background: "#111111",
-                          border: "1px solid #1e1e1e",
-                        }}
-                      >
-                        <div
-                          className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                          style={{ background: "rgba(212,175,55,0.08)", color: "#D4AF37" }}
-                        >
-                          <span className="material-icons-round text-[18px] animate-spin">verified_user</span>
-                        </div>
-                        <div className="flex flex-col gap-2 justify-center">
-                          <div className="flex items-center gap-3 text-sm">
-                            <span
-                              className="font-bold uppercase tracking-widest text-[10px]"
-                              style={{ color: "#555" }}
-                            >
-                              Querying Legal Repositories
-                            </span>
-                            <span
-                              className="font-mono text-[10px] px-2 py-0.5 rounded border"
-                              style={{
-                                color: "#D4AF37",
-                                background: "rgba(212,175,55,0.06)",
-                                borderColor: "rgba(212,175,55,0.2)",
-                              }}
-                            >
-                              {elapsed < 25 ? (
-                                <>ANALYZING CONTEXT | {elapsed.toFixed(1)}S</>
-                              ) : (
-                                <>GROUNDING FACTUAL ANALYSIS | {elapsed.toFixed(1)}S</>
-                              )}
-                            </span>
-                          </div>
-                          <div className="h-3 w-40 bg-[#222] rounded-full opacity-60" />
-                        </div>
-                      </div>
-                    </div>
-                  )}
+                  <ChatHistory 
+                    messages={messages} 
+                    onCitationClick={handleCitationClick} 
+                    isTyping={isTyping}
+                    elapsed={elapsed}
+                  />
                   <div ref={bottomRef} className="h-8 shrink-0" />
                 </motion.div>
               )}

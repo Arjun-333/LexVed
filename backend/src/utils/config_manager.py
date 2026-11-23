@@ -13,8 +13,8 @@ DEFAULT_CONFIG = {
         "multi-qa-distilbert-cos-v1": {"dimension": 768},
         "BAAI/bge-m3": {"dimension": 1024}
     },
-    "generation_models": ["ensemble", "llama3", "llama-3.1-8b-instant", "llama3:70b", "qwen2.5:70b", "qwen2.5:7b", "llama-3.3-70b-versatile", "mixtral-8x7b-32768"],
-    "groq_models": ["llama-3.1-8b-instant", "llama-3.3-70b-versatile", "mixtral-8x7b-32768", "qwen-2.5-32b"],
+    "generation_models": ["ensemble", "openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b", "llama3", "llama-3.1-8b-instant", "llama3:70b", "qwen2.5:70b", "qwen2.5:7b", "llama-3.3-70b-versatile", "mixtral-8x7b-32768"],
+    "groq_models": ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "mixtral-8x7b-32768", "qwen-2.5-32b"],
     "providers": ["qdrant", "pinecone"]
 }
 
@@ -23,6 +23,9 @@ def _derive_model_display_name(model_id):
     """Derive a human-readable display name from a model ID string."""
     display_map = {
         "ensemble": "Ensemble Logic",
+        "openai/gpt-oss-20b": "GPT OSS 20B",
+        "openai/gpt-oss-120b": "GPT OSS 120B",
+        "qwen/qwen3.8-27b": "Qwen 3.8 27B",
         "llama3": "Local Llama 3 8B",
         "llama-3.1-8b-instant": "Llama 3.1 8B",
         "llama3:70b": "Llama 3 70B",

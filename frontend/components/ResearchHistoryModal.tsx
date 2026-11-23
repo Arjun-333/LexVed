@@ -73,7 +73,7 @@ export default function ResearchHistoryModal({ isOpen, onClose }: { isOpen: bool
               <div className="grid gap-3">
                 {history.map((item, idx) => (
                   <motion.div 
-                    key={item.id}
+                    key={`${item.id}-${idx}`}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.05 }}

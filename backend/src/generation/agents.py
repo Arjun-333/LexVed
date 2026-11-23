@@ -10,8 +10,8 @@ def determine_query_complexity(query: str) -> str:
     Returns the target model based on complexity.
     """
     # Fast model for routing
-    routing_model = "llama-3.1-8b-instant"
-    heavy_model = "llama-3.3-70b-versatile"
+    routing_model = "openai/gpt-oss-20b"
+    heavy_model = "openai/gpt-oss-120b"
     
     prompt = (
         "You are an AI router. Classify the following legal query as 'SIMPLE' (direct fact retrieval, definition) "
@@ -52,7 +52,7 @@ def execute_reasoning_agent(query: str, context: str, model: str, history: list 
         "Reasoning Chain:"
     )
     
-    if model.startswith("llama-3"):
+    if model.startswith("llama-3") or model.startswith("openai/") or model.startswith("qwen/") or "mixtral" in model:
         return generate_with_groq_stream(prompt, model)
     else:
         return generate_with_ollama_stream(prompt, model)
@@ -85,7 +85,7 @@ def execute_synthesis_agent(query: str, reasoning_chain: str, model: str, userna
         "Final Counsel Response:"
     )
     
-    if model.startswith("llama-3"):
+    if model.startswith("llama-3") or model.startswith("openai/") or model.startswith("qwen/") or "mixtral" in model:
         return generate_with_groq_stream(prompt, model)
     else:
         return generate_with_ollama_stream(prompt, model)
@@ -129,7 +129,7 @@ def execute_multi_model_synthesis(query: str, reasoning_chain: str, username: st
     yield f"\n\n*Generated {len(results)} candidate answers. Evaluating to find the best...*\n\n"
     
     # Use Llama-3.3-70b as the judge
-    judge_model = "llama-3.3-70b-versatile"
+    judge_model = "openai/gpt-oss-120b"
     
     evaluation_prompt = "You are an expert Legal AI Judge. Your task is to evaluate the following candidate answers to a legal query and pick the single best answer.\n\n"
     evaluation_prompt += f"Query: {query}\n\n"

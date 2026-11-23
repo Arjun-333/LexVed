@@ -28,7 +28,7 @@ const R = 110; // orbit radius in px
 const R_OUTER = 195; // invisible outer rotation track radius in px
 const TAB_W = 46; // width of the semicircle trigger tab
 const TAB_H = 92; // height of the semicircle trigger tab
-const ROTATE_SPEED = 95; // degrees per second while hovering
+const ROTATE_SPEED = 90; // degrees per second while hovering
 
 export default function ModelWheel({
   activeModelId,
@@ -102,6 +102,28 @@ export default function ModelWheel({
     document.addEventListener("mousedown", handleOutsideClick);
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, [stopRotation]);
+
+  // Handle up/down arrow keys to rotate the wheel when open
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        rotationRef.current = (rotationRef.current - 15) % 360;
+        setRotationDeg(rotationRef.current);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        rotationRef.current = (rotationRef.current + 15) % 360;
+        setRotationDeg(rotationRef.current);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
 
   const updateBackendModel = async (id: string) => {
     try {

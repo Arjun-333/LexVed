@@ -1,5 +1,1100 @@
 [
     {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 14:53",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.326149940490723,
+            "e2e_lat": 15.30080270767212,
+            "ans_length": 1193,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 14:47",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.028869867324829,
+            "e2e_lat": 5.651806116104126,
+            "ans_length": 0,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 14:38",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.028869867324829,
+            "e2e_lat": 14.727365732192993,
+            "ans_length": 1068,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 14:29",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.390317440032959,
+            "e2e_lat": 6.470801115036011,
+            "ans_length": 964,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 14:20",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.390317440032959,
+            "e2e_lat": 13.095680236816406,
+            "ans_length": 984,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 13:08",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.333280086517334,
+            "e2e_lat": 13.439172983169556,
+            "ans_length": 0,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 12:52",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 6.9547059535980225,
+            "e2e_lat": 14.357677221298218,
+            "ans_length": 1291,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 12:44",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 8.356775522232056,
+            "e2e_lat": 5.789156913757324,
+            "ans_length": 1063,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 12:38",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 8.356775522232056,
+            "e2e_lat": 13.505537033081055,
+            "ans_length": 0,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 12:27",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.811584711074829,
+            "e2e_lat": 8.044034004211426,
+            "ans_length": 1128,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 12:18",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.424489498138428,
+            "e2e_lat": 45.63737225532532,
+            "ans_length": 890,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 12:17",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.811584711074829,
+            "e2e_lat": 12.910589218139648,
+            "ans_length": 931,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 12:05",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.667147636413574,
+            "e2e_lat": 12.290731430053711,
+            "ans_length": 946,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 11:47",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 8.338981628417969,
+            "e2e_lat": 15.425328493118286,
+            "ans_length": 1008,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 11:06",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 8.302489519119263,
+            "e2e_lat": 16.707278728485107,
+            "ans_length": 1094,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:54",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 9.067875385284424,
+            "e2e_lat": 38.78616499900818,
+            "ans_length": 1037,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:52",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 9.067875385284424,
+            "e2e_lat": 19.621947050094604,
+            "ans_length": 1021,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:51",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.627702951431274,
+            "e2e_lat": 8.158368349075317,
+            "ans_length": 1211,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:50",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.627702951431274,
+            "e2e_lat": 7.359476804733276,
+            "ans_length": 1076,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:50",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.627702951431274,
+            "e2e_lat": 8.617622137069702,
+            "ans_length": 1306,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:49",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.627702951431274,
+            "e2e_lat": 7.994483470916748,
+            "ans_length": 1143,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:47",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.627702951431274,
+            "e2e_lat": 5.655526876449585,
+            "ans_length": 856,
+            "routed_model": "openai/gpt-oss-20b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:47",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.627702951431274,
+            "e2e_lat": 14.974478960037231,
+            "ans_length": 842,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:22",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 32.914140462875366,
+            "e2e_lat": 40.945003509521484,
+            "ans_length": 993,
+            "routed_model": "openai/gpt-oss-120b"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:05",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 55.6197829246521,
+            "e2e_lat": 2.472184658050537,
+            "ans_length": 5,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:05",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 55.6197829246521,
+            "e2e_lat": 2.5005669593811035,
+            "ans_length": 5,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-11-05 10:02",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 7.084785461425781,
+            "e2e_lat": 9.035579442977905,
+            "ans_length": 5,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 10:01",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 55.6197829246521,
+            "e2e_lat": 2.333662986755371,
+            "ans_length": 5,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-05 09:59",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 55.6197829246521,
+            "e2e_lat": 57.81286406517029,
+            "ans_length": 5,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "explain section 50",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-08-03 14:11",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 18.53721523284912,
+            "e2e_lat": 24.428372621536255,
+            "ans_length": 311,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "explain nirbhaya case",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-08-03 14:08",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 6.855937242507935,
+            "e2e_lat": 12.386786699295044,
+            "ans_length": 476,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "explain section 50",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-08-03 14:04",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 29.41526436805725,
+            "e2e_lat": 32.854153871536255,
+            "ans_length": 320,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Bail Grounds 2024",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-30 14:19",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.993910789489746,
+            "e2e_lat": 9.342936515808105,
+            "ans_length": 352,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "explain sections50",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-30 14:16",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.590202331542969,
+            "e2e_lat": 10.285375595092773,
+            "ans_length": 505,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "explain article 50",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-30 14:15",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 21.06073307991028,
+            "e2e_lat": 25.373383283615112,
+            "ans_length": 268,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "nirbhaya case",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-30 14:13",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 6.143522500991821,
+            "e2e_lat": 8.774319887161255,
+            "ans_length": 190,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "explain article 390",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:11",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 17.545294761657715,
+            "e2e_lat": 20.930418491363525,
+            "ans_length": 207,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 101,
+        "query": "Bail Grounds 2024",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:10",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.242448568344116,
+            "e2e_lat": 3.545786142349243,
+            "ans_length": 427,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 101,
+        "query": "Bail Grounds 2024",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:08",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.242448568344116,
+            "e2e_lat": 8.6865975856781,
+            "ans_length": 425,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 101,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:08",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.585930824279785,
+            "e2e_lat": 3.7034032344818115,
+            "ans_length": 297,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 101,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:07",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.585930824279785,
+            "e2e_lat": 3.917140483856201,
+            "ans_length": 527,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 101,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:06",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.585930824279785,
+            "e2e_lat": 3.398648500442505,
+            "ans_length": 337,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 101,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:05",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.585930824279785,
+            "e2e_lat": 8.276888608932495,
+            "ans_length": 279,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 101,
+        "query": "djcjknnelcsefrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:02",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 15.213927268981934,
+            "e2e_lat": 19.054550170898438,
+            "ans_length": 206,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 101,
+        "query": "explain section 370",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:01",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 17.737439393997192,
+            "e2e_lat": 22.931350708007812,
+            "ans_length": 449,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 100,
+        "query": "article 30",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:01",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 17.50026512145996,
+            "e2e_lat": 22.000114917755127,
+            "ans_length": 381,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 99,
+        "query": "explain article 320",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 12:00",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.332157850265503,
+            "e2e_lat": 8.509911060333252,
+            "ans_length": 273,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 98,
+        "query": "explain article 290",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:50",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 15.397412300109863,
+            "e2e_lat": 20.164175271987915,
+            "ans_length": 373,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 97,
+        "query": "explain article 32",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:49",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.1241371631622314,
+            "e2e_lat": 9.722943305969238,
+            "ans_length": 368,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 96,
+        "query": "explain ipc section 302",
+        "category": "Criminal",
+        "subcategory": "General",
+        "date": "2026-07-28 11:48",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 6.091106414794922,
+            "e2e_lat": 9.809170007705688,
+            "ans_length": 391,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 95,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-07-28 11:40",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 14.925323724746704,
+            "e2e_lat": 19.648072004318237,
+            "ans_length": 413,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 94,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-07-28 11:39",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 14.6874258518219,
+            "e2e_lat": 4.293818712234497,
+            "ans_length": 389,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 93,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-07-28 11:38",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 14.6874258518219,
+            "e2e_lat": 4.223114013671875,
+            "ans_length": 429,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 92,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:38",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.7845048904418945,
+            "e2e_lat": 34.59652757644653,
+            "ans_length": 385,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 91,
+        "query": "Bail Grounds 2024",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:37",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 4.69924521446228,
+            "e2e_lat": 3.563721179962158,
+            "ans_length": 322,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 90,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:36",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.7845048904418945,
+            "e2e_lat": 3.793973922729492,
+            "ans_length": 360,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 89,
+        "query": "Bail Grounds 2024",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:36",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 4.69924521446228,
+            "e2e_lat": 3.633007764816284,
+            "ans_length": 331,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 88,
+        "query": "Bail Grounds 2024",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:35",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 4.69924521446228,
+            "e2e_lat": 3.5505948066711426,
+            "ans_length": 576,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 87,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-07-28 11:35",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 14.6874258518219,
+            "e2e_lat": 4.118157625198364,
+            "ans_length": 367,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 86,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:35",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.7845048904418945,
+            "e2e_lat": 3.4599575996398926,
+            "ans_length": 258,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 85,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:35",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.7845048904418945,
+            "e2e_lat": 3.2324063777923584,
+            "ans_length": 271,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 84,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:34",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.7845048904418945,
+            "e2e_lat": 3.106029987335205,
+            "ans_length": 429,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 83,
+        "query": "Bail Grounds 2024",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:33",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 4.69924521446228,
+            "e2e_lat": 3.513221025466919,
+            "ans_length": 412,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 82,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:33",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.7845048904418945,
+            "e2e_lat": 3.1697065830230713,
+            "ans_length": 283,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 81,
+        "query": "Bail Grounds 2024",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:32",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 4.69924521446228,
+            "e2e_lat": 37.98880672454834,
+            "ans_length": 289,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 80,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:31",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.7845048904418945,
+            "e2e_lat": 3.8974721431732178,
+            "ans_length": 366,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 79,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:31",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.7845048904418945,
+            "e2e_lat": 3.5145983695983887,
+            "ans_length": 293,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 78,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 11:30",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.7845048904418945,
+            "e2e_lat": 9.685212850570679,
+            "ans_length": 311,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 77,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-07-28 11:29",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 14.6874258518219,
+            "e2e_lat": 18.648252248764038,
+            "ans_length": 428,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 76,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-07-28 10:56",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 14.586108446121216,
+            "e2e_lat": 18.918934106826782,
+            "ans_length": 463,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 75,
+        "query": "Bail Grounds 2024",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 10:55",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 4.835716485977173,
+            "e2e_lat": 8.10901951789856,
+            "ans_length": 341,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 74,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-28 10:49",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 26.242677688598633,
+            "e2e_lat": 29.078577518463135,
+            "ans_length": 353,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 73,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-27 14:21",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 28.878198862075806,
+            "e2e_lat": 32.66162347793579,
+            "ans_length": 286,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
         "id": 72,
         "query": "kjfvndfvvvvvvvvvvvvvvvvvvvvvvvvxjnssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
         "category": "Uncategorized",
@@ -399,635 +1494,5 @@
             "ans_length": 739
         },
         "username": "user"
-    },
-    {
-        "id": 45,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 02:25",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.5612761974334717,
-            "e2e_lat": 3.129387378692627,
-            "ans_length": 210
-        },
-        "username": "user"
-    },
-    {
-        "id": 44,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 02:20",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 28.262426376342773,
-            "e2e_lat": 53.91502571105957,
-            "ans_length": 275
-        },
-        "username": "user"
-    },
-    {
-        "id": 43,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 01:44",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 0.08214592933654785,
-            "e2e_lat": 282.08319330215454,
-            "ans_length": 396
-        },
-        "username": "user"
-    },
-    {
-        "id": 42,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 01:39",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 17.14454221725464,
-            "e2e_lat": 29.66287589073181,
-            "ans_length": 309
-        },
-        "username": "user"
-    },
-    {
-        "id": 41,
-        "query": "account_balance  chat_bubble New Brief  history Research History (Ctrl+H)  folder Case Files  light_mode Light Mode  tune System Settings person Legal Researcher @user \u00b7 user  logout Sign Out LexVed System Status llama-3.1-8b-instant \u00b7 OPTIMAL Abhishek Banerjee Case summary psychology Based on the provided context, the case summary of Abhishek Banerjee vs Directorate Of Enforcement on 9 September, 2024 is as follows:  **Case Summary:**  Abhishek Banerjee and his wife Rujira Banerjee filed a writ petition (Crl.) No. 1808 of 2021 and Crl. M.C. No. 2442 of 2021, respectively, against the Directorate of Enforcement (ED) seeking quashing of the summons issued to them under Section 50 of the Prevention of Money Laundering Act, 2002 (PMLA). The ED had issued the summons in connection with an FIR registered by the CBI, ACB, Kolkata, for alleged illegal excavation and theft of coal.  **Key Points:**  1. The ED had issued summons to Abhishek Banerjee and Rujira Banerjee to appear in New Delhi, despite Abhishek Banerjee being a permanent resident of Kolkata and having a residence in Delhi. 2. The Appellants argued that the ED had not demonstrated how it could be prejudiced by calling Abhishek Banerjee to its office in Kolkata, where the ED has a Zonal Office. 3. The Department of Revenue, Ministry of Finance, has issued administrative instructions consistent with Section 51 of PMLA, demarcating the specific territorial jurisdiction of various Zonal Offices of the ED. 4. The Appellants argued that the summons issued to Abhishek Banerjee under PMLA were for personal appearance before the Respondent at New Delhi, which is an abuse of process of law. 5. The Supreme Court held that the ED must strictly comply with the administrative instructions issued by the Department of Revenue, Ministry of Finance, and that the summons issued to Abhishek Banerjee were an abuse of process of law.  **Judgment:**  The Supreme Court allowed the appeals and quashed the summons issued to Abhishek Banerjee and Rujira Banerjee under Section 50 of the PMLA. The Court held that the ED had not demonstrated how it could be prejudiced by calling Abhishek Banerjee to its office in Kolkata, and that the summons issued to him were an abuse of process of law.  **Relevant Sections:**  * Section 50 of the Prevention of Money Laundering Act, 2002 (PMLA) * Section 51 of the Prevention of Money Laundering Act, 2002 (PMLA) * Section 174 of the Indian Penal Code (IPC) * Section 91 of the Code of Criminal Procedure, 1973 (CrPC)  **Cited Judgments:**  * Deepak Bajaj vs State Of Maharashtra & Anr on 12 November, 2008 (Indian Kanoon)  **General Knowledge:**  While the provided context is sufficient to answer the question, I would like to supplement my answer with general knowledge on the topic. The Prevention of Money Laundering Act, 2002 (PMLA) is a law enacted to prevent and control money laundering in India. The Act provides for the attachment and confiscation of property involved in money laundering, as well as the prosecution of individuals involved in such activities.  The PMLA also provides for the establishment of the Financial Intelligence Unit (FIU) to collect and analyze information on suspicious transactions. The FIU is responsible for providing intelligence to law enforcement agencies to help them investigate and prosecute money laundering cases.  In this case, the ED had issued summons to Abhishek Banerjee and Rujira Banerjee under Section 50 of the PMLA, which requires individuals to appear before the ED for questioning. The Appellants argued that the ED had not demonstrated how it could be prejudiced by calling Abhishek Banerjee to its office in Kolkata, and that the summons issued to him were an abuse of process of law.  The Supreme Court's judgment in this case highlights the importance of following administrative instructions and the need to demonstrate prejudice before issuing summons under the PMLA.  psychology LexVed Intelligence Engine bolt Generation: 44.45s Uncategorized \u2022 General menu_book Case References  open_in_new Abhishek Banerjee vs Directorate Of Enfo... p.1  open_in_new Deepak Bajaj vs State Of Maharashtra Anr... p.1  open_in_new Amritlal vs Shantilal Soni on 28 Februar... p.1  open_in_new Anokhilal vs The State Of Madhya Pradesh... p.1  open_in_new Bhadresh Bipinbhai Sheth vs State Of Guj... p.1  open_in_new Devender Pal Singh Bhullar Anr vs State ... p.1  open_in_new Ajay Kumar Choudhary vs Union Of India T... p.1 Abhishek Banerjee Case summary psychology psychology Agentic Reasoning Chain Determining query complexity and routing to optimal model...Query routed to llama-3.1-8b-instantReasoning Agent analyzing context and drafting logical chain...**Structured Logical Reasoning Chain:**  1. **Premise 1:** Abhishek Banerjee and his wife Rujira Banerjee filed a writ petition (Crl.) No. 1808 of 2021 and Crl. M.C. No. 2442 of 2021, respectively, against the Directorate of Enforcement (ED) seeking quashing of the summons issued to them under Section 50 of the Prevention of Money Laundering Act, 2002 (PMLA).  2. **Premise 2:** The ED had issued the summons in connection with an FIR registered by the CBI, ACB, Kolkata, for alleged illegal excavation and theft of coal.  3. **Premise 3:** The Appellants argued that the ED had not demonstrated how it could be prejudiced by calling Abhishek Banerjee to its office in Kolkata, where the ED has a Zonal Office.  4. **Premise 4:** The Department of Revenue, Ministry of Finance, has issued administrative instructions consistent with Section 51 of PMLA, demarcating the specific territorial jurisdiction of various Zonal Offices of the ED.  5. **Premise 5:** The Appellants argued that the summons issued to Abhishek Banerjee under PMLA were for personal appearance before the Respondent at New Delhi, which is an abuse of process of law.  6. **Inference 1:** The ED must strictly comply with the administrative instructions issued by the Department of Revenue, Ministry of Finance.  7. **Inference 2:** The summons issued to Abhishek Banerjee were an abuse of process of law, as the ED had not demonstrated how it could be prejudiced by calling him to its office in Kolkata.  8. **Conclusion 1:** The Supreme Court allowed the appeals and quashed the summons issued to Abhishek Banerjee and Rujira Banerjee under Section 50 of the PMLA.  9. **Conclusion 2:** The Court held that the ED had not demonstrated how it could be prejudiced by calling Abhishek Banerjee to its office in Kolkata, and that the summons issued to him were an abuse of process of law.  **Logical Reasoning Chain:**  1. Premise 1 \u2192 Premise 2 \u2192 Premise 3 \u2192 Inference 1 2. Premise 4 \u2192 Premise 5 \u2192 Inference 2 3. Inference 1 \u2192 Inference 2 \u2192 Conclusion 1 4. Conclusion 1 \u2192 Conclusion 2  **Final Conclusion:** The Supreme Court allowed the appeals and quashed the summons issued to Abhishek Banerjee and Rujira Banerjee under Section 50 of the PMLA, holding that the ED had not demonstrated how it could be prejudiced by calling Abhishek Banerjee to its office in Kolkata, and that the summons issued to him were an abuse of process of law.--- Reasoning Complete ---   [Rate limit reached on Groq. Falling back to local Llama 3 infrastructure...]   psychology LexVed Intelligence Engine bolt Generation: 0.00s Uncategorized \u2022 General menu_book Case References  open_in_new Abhishek Banerjee vs Directorate Of Enfo... p.1  open_in_new Aloke Nath Dutta Ors vs State Of West Be... p.1  open_in_new Centrum Financial Services Limited vs St... p.1  open_in_new Dataram Singh vs The State Of Uttar Prad... p.1  open_in_new Devender Pal Singh Bhullar Anr vs State ... p.1  open_in_new Ajay Kumar Choudhary vs Union Of India T... p.1  open_in_new G Reddeiah vs Govt Of A P Anr on 9 Septe... p.1 search Ask a legal question...  psychology Agentic  arrow_upward Encrypted Local Inference \u00b7 Multi-Turn Context",
-        "category": "Criminal",
-        "subcategory": "Robbery",
-        "date": "2026-05-15 01:29",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.2401726245880127,
-            "e2e_lat": 145.24778628349304,
-            "ans_length": 286
-        },
-        "username": "user"
-    },
-    {
-        "id": 40,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 01:27",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 27.57469606399536,
-            "e2e_lat": 40.32807183265686,
-            "ans_length": 326
-        },
-        "username": "user"
-    },
-    {
-        "id": 39,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 01:23",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 21.97418475151062,
-            "e2e_lat": 44.45176720619202,
-            "ans_length": 592
-        },
-        "username": "user"
-    },
-    {
-        "id": 38,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 01:15",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 28.45832896232605,
-            "e2e_lat": 42.877570152282715,
-            "ans_length": 518
-        },
-        "username": "user"
-    },
-    {
-        "id": 37,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 01:12",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 3.716606616973877,
-            "e2e_lat": 8.033300876617432,
-            "ans_length": 5
-        },
-        "username": "user"
-    },
-    {
-        "id": 36,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 01:11",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 39.93854093551636,
-            "e2e_lat": 61.059998989105225,
-            "ans_length": 455
-        },
-        "username": "user"
-    },
-    {
-        "id": 35,
-        "query": "can you tell me more about this case",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 01:07",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.931675672531128,
-            "e2e_lat": 5.251848459243774,
-            "ans_length": 5
-        },
-        "username": "user"
-    },
-    {
-        "id": 34,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 01:07",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.408076524734497,
-            "e2e_lat": 4.641731262207031,
-            "ans_length": 187
-        },
-        "username": "user"
-    },
-    {
-        "id": 33,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 01:06",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 32.30264592170715,
-            "e2e_lat": 45.22407293319702,
-            "ans_length": 440
-        },
-        "username": "user"
-    },
-    {
-        "id": 32,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:58",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 0.6024610996246338,
-            "e2e_lat": 4.116070508956909,
-            "ans_length": 394
-        },
-        "username": "admin"
-    },
-    {
-        "id": 31,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:56",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 25.97052812576294,
-            "e2e_lat": 38.30846190452576,
-            "ans_length": 431
-        },
-        "username": "user"
-    },
-    {
-        "id": 30,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:54",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 23.602339267730713,
-            "e2e_lat": 35.925734519958496,
-            "ans_length": 374
-        },
-        "username": "user"
-    },
-    {
-        "id": 29,
-        "query": "can you tell me more about this case",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:52",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.924867868423462,
-            "e2e_lat": 5.320380449295044,
-            "ans_length": 207
-        },
-        "username": "user"
-    },
-    {
-        "id": 28,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:51",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 32.31093764305115,
-            "e2e_lat": 47.265135765075684,
-            "ans_length": 437
-        },
-        "username": "user"
-    },
-    {
-        "id": 27,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:48",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 23.356087923049927,
-            "e2e_lat": 36.733081340789795,
-            "ans_length": 387
-        },
-        "username": "user"
-    },
-    {
-        "id": 26,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:45",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 26.890764713287354,
-            "e2e_lat": 39.40014934539795,
-            "ans_length": 413
-        },
-        "username": "user"
-    },
-    {
-        "id": 25,
-        "query": "which case are we speaking about right now?",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:43",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.3137614727020264,
-            "e2e_lat": 3.9148545265197754,
-            "ans_length": 82
-        },
-        "username": "user"
-    },
-    {
-        "id": 24,
-        "query": "can you explain me more about this case?",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:42",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 26.004981756210327,
-            "e2e_lat": 41.106099367141724,
-            "ans_length": 384
-        },
-        "username": "user"
-    },
-    {
-        "id": 23,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:37",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 0.6953024864196777,
-            "e2e_lat": 4.447070598602295,
-            "ans_length": 346
-        },
-        "username": "user"
-    },
-    {
-        "id": 22,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:37",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 27.309788703918457,
-            "e2e_lat": 39.304779052734375,
-            "ans_length": 425
-        },
-        "username": "user"
-    },
-    {
-        "id": 21,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:32",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 0.7505497932434082,
-            "e2e_lat": 4.304116487503052,
-            "ans_length": 325
-        },
-        "username": "user"
-    },
-    {
-        "id": 20,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:31",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 24.718546390533447,
-            "e2e_lat": 39.30239486694336,
-            "ans_length": 427
-        },
-        "username": "user"
-    },
-    {
-        "id": 19,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:23",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.5556974411010742,
-            "e2e_lat": 2.826624631881714,
-            "ans_length": 317
-        },
-        "username": "user"
-    },
-    {
-        "id": 18,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:22",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 0.760789155960083,
-            "e2e_lat": 1.4991281032562256,
-            "ans_length": 140
-        },
-        "username": "user"
-    },
-    {
-        "id": 17,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:22",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.5556974411010742,
-            "e2e_lat": 16.413891077041626,
-            "ans_length": 544
-        },
-        "username": "user"
-    },
-    {
-        "id": 16,
-        "query": "Abhishek Banerjee Case summary",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-15 00:21",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.2917490005493164,
-            "e2e_lat": 10.843671321868896,
-            "ans_length": 94
-        },
-        "username": "user"
-    },
-    {
-        "id": 15,
-        "query": "Explain Section 302 IPC with landmark cases",
-        "category": "Criminal",
-        "subcategory": "Property",
-        "date": "2026-05-15 00:20",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.5334663391113281,
-            "e2e_lat": 8.281145572662354,
-            "ans_length": 516
-        },
-        "username": "user"
-    },
-    {
-        "id": 14,
-        "query": "Explain Section 302 IPC with landmark cases",
-        "category": "Criminal",
-        "subcategory": "Property",
-        "date": "2026-05-15 00:18",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.2479209899902344,
-            "e2e_lat": 13.563329696655273,
-            "ans_length": 284
-        },
-        "username": "user"
-    },
-    {
-        "id": 13,
-        "query": "Explain Section 302 IPC with landmark cases",
-        "category": "Criminal",
-        "subcategory": "Property",
-        "date": "2026-05-15 00:15",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.4679677486419678,
-            "e2e_lat": 15.269179105758667,
-            "ans_length": 329
-        },
-        "username": "user"
-    },
-    {
-        "id": 12,
-        "query": "Explain Section 302 IPC with landmark cases",
-        "category": "Criminal",
-        "subcategory": "Property",
-        "date": "2026-05-15 00:14",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.722839117050171,
-            "e2e_lat": 13.82119631767273,
-            "ans_length": 300
-        },
-        "username": "user"
-    },
-    {
-        "id": 11,
-        "query": "\"What did the Supreme Court decide regarding the minority status of Aligarh Muslim University in the 2024 judgement?\"",
-        "category": "Uncategorized",
-        "subcategory": "General",
-        "date": "2026-05-14 17:22",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 37.140681982040405,
-            "e2e_lat": 43.71767807006836,
-            "ans_length": 215
-        },
-        "username": "admin"
-    },
-    {
-        "id": 10,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:19",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.3925034999847412,
-            "e2e_lat": 6.197567939758301,
-            "ans_length": 161
-        },
-        "username": "admin"
-    },
-    {
-        "id": 9,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:19",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.3925034999847412,
-            "e2e_lat": 1.1852736473083496,
-            "ans_length": 17
-        },
-        "username": "admin"
-    },
-    {
-        "id": 8,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:16",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.3925034999847412,
-            "e2e_lat": 6.316994667053223,
-            "ans_length": 244
-        },
-        "username": "admin"
-    },
-    {
-        "id": 7,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:11",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.3925034999847412,
-            "e2e_lat": 16.305529594421387,
-            "ans_length": 295
-        },
-        "username": "admin"
-    },
-    {
-        "id": 6,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:10",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.3925034999847412,
-            "e2e_lat": 2.118453025817871,
-            "ans_length": 14
-        },
-        "username": "admin"
-    },
-    {
-        "id": 5,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:02",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 7.919261693954468,
-            "e2e_lat": 2.435642957687378,
-            "ans_length": 200
-        },
-        "username": "admin"
-    },
-    {
-        "id": 4,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 16:55",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 7.919261693954468,
-            "e2e_lat": 11.764270544052124,
-            "ans_length": 236
-        },
-        "username": "admin"
-    },
-    {
-        "id": 3,
-        "query": "Explain Section 302 IPC with landmark cases",
-        "category": "Criminal",
-        "subcategory": "Property",
-        "date": "2026-05-14 16:35",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.2819054126739502,
-            "e2e_lat": 3.270131826400757,
-            "ans_length": 92
-        },
-        "username": "admin"
-    },
-    {
-        "id": 2,
-        "query": "Explain Section 302 IPC with landmark cases",
-        "category": "Criminal",
-        "subcategory": "Property",
-        "date": "2026-05-14 16:34",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.2819054126739502,
-            "e2e_lat": 4.718062162399292,
-            "ans_length": 62
-        },
-        "username": "admin"
-    },
-    {
-        "id": 1,
-        "query": "Explain Section 302 IPC with landmark cases",
-        "category": "Criminal",
-        "subcategory": "Property",
-        "date": "2026-05-14 16:32",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.2819054126739502,
-            "e2e_lat": 2.6538405418395996,
-            "ans_length": 145
-        },
-        "username": "admin"
     }
 ]

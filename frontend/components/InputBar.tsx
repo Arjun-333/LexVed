@@ -50,7 +50,6 @@ const InputBar = forwardRef<{ focus: () => void }, InputBarProps>(
           style={{
             background: "#131314",
             border: "1px solid rgba(255,255,255,0.09)",
-            boxShadow: "0 16px 48px rgba(0,0,0,0.55)",
           }}
         >
           {/* ── TOP SECTION: TEXTBOX CARD (Flush to Top/Left/Right Borders) ── */}
@@ -79,7 +78,7 @@ const InputBar = forwardRef<{ focus: () => void }, InputBarProps>(
               rows={1}
               className="w-full bg-transparent border-none outline-none text-[0.92rem] py-0.5 tracking-tight resize-none overflow-hidden"
               style={{
-                color: "#555555",
+                color: "#f8f8f8",
                 fontWeight: 400,
                 minHeight: "24px",
                 maxHeight: "160px",

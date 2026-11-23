@@ -121,7 +121,7 @@ def drafting_counsel_agent(state: SwarmState) -> dict:
         human_content += "Please draft the initial response."
 
     llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         temperature=0.2,
         api_key=os.getenv("GROQ_API_KEY")
     )
@@ -156,7 +156,7 @@ def compliance_auditor_agent(state: SwarmState) -> dict:
     human_content = f"Drafting Counsel's Draft:\n{draft}\n\nPerform the audit:"
 
     llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         temperature=0.0,  # Highly deterministic evaluation
         api_key=os.getenv("GROQ_API_KEY")
     ).bind(response_format={"type": "json_object"})

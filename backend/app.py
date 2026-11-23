@@ -437,7 +437,7 @@ async def chat(req: ChatRequest, user: dict = Depends(get_current_user)):
                 pass
 
         # Handle routing ensemble target model to standard high-fidelity model
-        actual_model = "llama-3.1-8b-instant" if target_model == "ensemble" else target_model
+        actual_model = "openai/gpt-oss-20b" if target_model == "ensemble" else target_model
 
         # ── Generate Context-Grounded Answer Stream ──
         yield json.dumps({"type": "agent_thought", "text": "Analyzing context and generating legal synthesis..."}) + "\n"

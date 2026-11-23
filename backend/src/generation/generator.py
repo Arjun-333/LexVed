@@ -11,7 +11,8 @@ def generate_with_ollama_stream(prompt, model=None):
     """Yields chunks of the generated answer from Local Ollama API."""
     model = model or get_active_generation_model()
 
-    if model in load_config().get("groq_models", []):
+    groq_models = load_config().get("groq_models", [])
+    if model in groq_models or model.startswith("openai/") or model.startswith("qwen/") or "llama-3" in model or "mixtral" in model or model in GROQ_MODEL_FALLBACK:
         yield from generate_with_groq_stream(prompt, model)
         return
 
@@ -57,7 +58,17 @@ def generate_with_ollama_stream(prompt, model=None):
             yield f"\n\n[Error: Ollama returned HTTP {e.response.status_code}. Model '{model}' may not be available.]"
             return
 
+GROQ_MODEL_FALLBACK = {
+    "llama-3.1-8b-instant": "openai/gpt-oss-20b",
+    "llama-3.3-70b-versatile": "openai/gpt-oss-120b",
+    "mixtral-8x7b-32768": "qwen/qwen3.8-27b",
+    "qwen-2.5-32b": "qwen/qwen3.8-27b",
+    "llama3-8b-8192": "openai/gpt-oss-20b",
+    "llama3-70b-8192": "openai/gpt-oss-120b",
+}
+
 def generate_with_groq_stream(prompt, model):
+    model = GROQ_MODEL_FALLBACK.get(model, model)
     url = "https://api.groq.com/openai/v1/chat/completions"
     api_key = os.getenv("GROQ_API_KEY")
     if not api_key:
@@ -106,7 +117,7 @@ def generate_with_groq_stream(prompt, model):
                 yield f"\n\n[Error: Groq returned HTTP {e.response.status_code}.]"
             return
 
-def generate_utility(prompt: str, model: str = "llama-3.1-8b-instant") -> str:
+def generate_utility(prompt: str, model: str = "openai/gpt-oss-20b") -> str:
     """Fast, non-streaming generation for internal logic (routing, condensation)."""
     ans = ""
     # Try Groq first for speed

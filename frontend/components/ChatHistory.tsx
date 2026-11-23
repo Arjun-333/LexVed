@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import CitationCard from "./CitationCard";
+import { SpiralAnimation } from "./ui/spiral-animation";
 
 export interface Message {
   id: string;
@@ -31,6 +32,8 @@ function extractCitations(text: string): string[] {
 interface ChatHistoryProps {
   messages: Message[];
   onCitationClick?: (file: string, page: number, text: string) => void;
+  isTyping?: boolean;
+  elapsed?: number;
 }
 
 /** Copy button with ✓ confirmation flash */
@@ -74,25 +77,21 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-export default function ChatHistory({ messages, onCitationClick }: ChatHistoryProps) {
+export default function ChatHistory({ messages, onCitationClick, isTyping, elapsed }: ChatHistoryProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTo({
-        top: scrollRef.current.scrollHeight,
-        behavior: "smooth"
-      });
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, isTyping]);
 
   return (
     <div
       ref={scrollRef}
       className="flex-1 overflow-y-auto"
-      style={{ maskImage: "linear-gradient(to bottom, transparent, black 1.5%, black 97%, transparent)" }}
     >
-      <div className="max-w-[700px] mx-auto py-10 space-y-8">
+      <div className="max-w-[700px] mx-auto pt-10 pb-28 space-y-8">
         {messages.map((msg) => {
           const citations = !msg.isUser ? extractCitations(msg.text) : [];
 
@@ -198,6 +197,46 @@ export default function ChatHistory({ messages, onCitationClick }: ChatHistoryPr
             </motion.div>
           );
         })}
+        {isTyping && (
+          <div className="flex gap-4 items-center pl-2">
+            <div className="shrink-0 overflow-hidden">
+              <SpiralAnimation 
+                totalDots={150} 
+                size={40} 
+                dotRadius={0.8} 
+                margin={1} 
+                duration={2} 
+                dotColor="#D4AF37" 
+                backgroundColor="transparent" 
+              />
+            </div>
+            <div className="flex flex-col gap-1.5 justify-center">
+              <div className="flex items-center gap-3 text-sm">
+                <span
+                  className="font-bold uppercase tracking-widest text-[10px]"
+                  style={{ color: "#555" }}
+                >
+                  Querying Legal Repositories
+                </span>
+                <span
+                  className="font-mono text-[10px] px-2 py-0.5 rounded border"
+                  style={{
+                    color: "#D4AF37",
+                    background: "rgba(212,175,55,0.06)",
+                    borderColor: "rgba(212,175,55,0.2)",
+                  }}
+                >
+                  {elapsed !== undefined && elapsed < 25 ? (
+                    <>ANALYZING CONTEXT | {elapsed.toFixed(1)}S</>
+                  ) : (
+                    <>GROUNDING FACTUAL ANALYSIS | {elapsed !== undefined ? elapsed.toFixed(1) : 0}S</>
+                  )}
+                </span>
+              </div>
+              <div className="h-1 w-32 bg-[#222] rounded-full opacity-40 animate-pulse" />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

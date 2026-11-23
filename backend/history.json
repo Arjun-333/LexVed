@@ -1,5 +1,6 @@
 [
     {
+<<<<<<< HEAD
         "id": 101,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
@@ -1096,6 +1097,9 @@
     },
     {
         "id": 72,
+=======
+        "id": 76,
+>>>>>>> 2b2a4ab7f3f58fae40e604d683c3e989ad175e9e
         "query": "kjfvndfvvvvvvvvvvvvvvvvvvvvvvvvxjnssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -1110,7 +1114,7 @@
         "username": "admin"
     },
     {
-        "id": 71,
+        "id": 75,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -1125,7 +1129,7 @@
         "username": "admin"
     },
     {
-        "id": 70,
+        "id": 74,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
         "subcategory": "Property",
@@ -1140,7 +1144,7 @@
         "username": "admin"
     },
     {
-        "id": 69,
+        "id": 73,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
         "subcategory": "Property",
@@ -1155,7 +1159,7 @@
         "username": "admin"
     },
     {
-        "id": 68,
+        "id": 72,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
         "subcategory": "Property",
@@ -1170,7 +1174,7 @@
         "username": "admin"
     },
     {
-        "id": 67,
+        "id": 71,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -1185,7 +1189,7 @@
         "username": "admin"
     },
     {
-        "id": 66,
+        "id": 70,
         "query": "Bail Grounds 2024",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -1200,7 +1204,7 @@
         "username": "admin"
     },
     {
-        "id": 65,
+        "id": 69,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
         "subcategory": "Property",
@@ -1215,7 +1219,7 @@
         "username": "admin"
     },
     {
-        "id": 64,
+        "id": 68,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -1230,7 +1234,7 @@
         "username": "admin"
     },
     {
-        "id": 63,
+        "id": 67,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -1245,7 +1249,7 @@
         "username": "admin"
     },
     {
-        "id": 62,
+        "id": 66,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -1260,7 +1264,7 @@
         "username": "admin"
     },
     {
-        "id": 61,
+        "id": 65,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -1275,7 +1279,7 @@
         "username": "admin"
     },
     {
-        "id": 60,
+        "id": 64,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -1290,7 +1294,7 @@
         "username": "admin"
     },
     {
-        "id": 59,
+        "id": 63,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
         "subcategory": "Property",
@@ -1305,7 +1309,7 @@
         "username": "admin"
     },
     {
-        "id": 58,
+        "id": 62,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -1318,6 +1322,69 @@
             "routed_model": "llama-3.1-8b-instant"
         },
         "username": "admin"
+    },
+    {
+        "id": 61,
+        "query": "What is the criminal liability under Section 138 of the Negotiable Instruments Act for cheque dishonour?",
+        "category": "Criminal",
+        "subcategory": "General",
+        "date": "2026-06-30 20:13",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 0,
+            "e2e_lat": 127.20765256881714,
+            "ans_length": 544,
+            "tools_used": [
+                "retrieve_documents"
+            ],
+            "agent_steps": 2
+        },
+        "username": "user"
+    },
+    {
+        "id": 60,
+        "query": "What is the criminal liability under Section 138 of the Negotiable Instruments Act for cheque dishonour?",
+        "category": "Criminal",
+        "subcategory": "General",
+        "date": "2026-06-30 20:11",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 27.019359827041626,
+            "e2e_lat": 67.193443775177,
+            "ans_length": 305,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "user"
+    },
+    {
+        "id": 59,
+        "query": "What is Section 138?",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-06-30 20:09",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 27.74062705039978,
+            "e2e_lat": 43.886465549468994,
+            "ans_length": 335,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
+    },
+    {
+        "id": 58,
+        "query": "What is the criminal liability under Section 138 of the Negotiable Instruments Act?",
+        "category": "Criminal",
+        "subcategory": "General",
+        "date": "2026-06-30 20:05",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 31.546714067459106,
+            "e2e_lat": 58.47543144226074,
+            "ans_length": 6,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "user"
     },
     {
         "id": 57,

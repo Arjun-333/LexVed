@@ -68,16 +68,30 @@ GROQ_MODEL_FALLBACK = {
 }
 
 def generate_with_groq_stream(prompt, model):
+<<<<<<< HEAD
     model = GROQ_MODEL_FALLBACK.get(model, model)
     url = "https://api.groq.com/openai/v1/chat/completions"
     api_key = os.getenv("GROQ_API_KEY")
+=======
+    url = "https://router.huggingface.co/v1/chat/completions"
+    api_key = os.getenv("HF_TOKEN", os.getenv("HUGGINGFACEHUB_API_TOKEN", "")).strip()
+>>>>>>> 2b2a4ab7f3f58fae40e604d683c3e989ad175e9e
     if not api_key:
-        yield "Error: GROQ_API_KEY not found in environment."
+        yield "Error: HF_TOKEN not found in environment."
         return
+
+    # Map model if it's a legacy Groq name
+    model_mapping = {
+        "llama-3.1-8b-instant": "meta-llama/Llama-3.3-70B-Instruct",
+        "llama-3.3-70b-versatile": "meta-llama/Llama-3.3-70B-Instruct",
+        "mixtral-8x7b-32768": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "qwen-2.5-32b": "Qwen/Qwen2.5-32B-Instruct",
+    }
+    mapped_model = model_mapping.get(model, model)
 
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     payload = {
-        "model": model,
+        "model": mapped_model,
         "messages": [{"role": "user", "content": prompt}],
         "stream": True,
         "temperature": 0.2
@@ -85,7 +99,7 @@ def generate_with_groq_stream(prompt, model):
     max_retries = 6
     for attempt in range(max_retries):
         try:
-            with requests.post(url, headers=headers, json=payload, stream=True, timeout=60) as response:
+            with requests.post(url, headers=headers, json=payload, stream=True, timeout=12) as response:
                 response.raise_for_status()
                 for line in response.iter_lines():
                     if line:
@@ -102,25 +116,53 @@ def generate_with_groq_stream(prompt, model):
                 import time
                 time.sleep(2 ** attempt)
             else:
-                yield f"\n\n[Error: Groq API unreachable after {max_retries} attempts.]"
+                yield f"\n\n[Error: Hugging Face API unreachable after {max_retries} attempts.]"
+                return
         except requests.exceptions.HTTPError as e:
-            if e.response.status_code == 429:
+            if e.response.status_code == 402:
+                print("[LexVed] Hugging Face credits depleted (HTTP 402). Falling back to Cohere command-r-08-2024...")
+                yield from generate_with_cohere_stream(prompt)
+                return
+            elif e.response.status_code == 429:
                 if attempt < max_retries - 1:
                     import time
-                    print(f"[LexVed] Groq rate limit hit during generation. Waiting 30s... (Attempt {attempt+1}/{max_retries})")
+                    print(f"[LexVed] Hugging Face rate limit hit during generation. Waiting 30s... (Attempt {attempt+1}/{max_retries})")
                     time.sleep(30)
                     continue
                 else:
-                    yield f"\n\n[Error: Groq rate limit exhausted after {max_retries} attempts.]"
+                    yield f"\n\n[Error: Hugging Face rate limit exhausted after {max_retries} attempts.]"
                     return
             else:
-                yield f"\n\n[Error: Groq returned HTTP {e.response.status_code}.]"
-            return
+                yield f"\n\n[Error: Hugging Face returned HTTP {e.response.status_code}.]"
+                return
 
+<<<<<<< HEAD
 def generate_utility(prompt: str, model: str = "openai/gpt-oss-20b") -> str:
+=======
+def generate_with_cohere_stream(prompt):
+    """Fallback generator using Cohere API."""
+    import cohere
+    api_key = os.getenv("COHERE_API_KEY", "").strip()
+    if not api_key:
+        yield "Error: COHERE_API_KEY not found in environment for fallback."
+        return
+    try:
+        client = cohere.ClientV2(api_key)
+        response = client.chat_stream(
+            model="command-r-08-2024",
+            messages=[{"role": "user", "content": prompt}]
+        )
+        for chunk in response:
+            if chunk.type == "content-delta":
+                yield chunk.delta.message.content.text
+    except Exception as e:
+        yield f"\n\n[Error: Cohere fallback failed: {str(e)}]"
+
+def generate_utility(prompt: str, model: str = "meta-llama/Llama-3.1-8B-Instruct") -> str:
+>>>>>>> 2b2a4ab7f3f58fae40e604d683c3e989ad175e9e
     """Fast, non-streaming generation for internal logic (routing, condensation)."""
     ans = ""
-    # Try Groq first for speed
+    # Try Hugging Face first for speed
     try:
         for chunk in generate_with_groq_stream(prompt, model):
             if "[Rate limit reached" in chunk: break # Stop if fallback triggered

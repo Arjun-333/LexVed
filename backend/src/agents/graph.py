@@ -44,7 +44,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from langchain_groq import ChatGroq
+try:
+    from langchain_groq import ChatGroq
+except ImportError:
+    ChatGroq = None
+from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
 
@@ -61,22 +65,32 @@ from src.agents.tools import ALL_TOOLS
 #   a) Normal text response (no tools needed)
 #   b) A "tool_call" response: {"name": "retrieve_documents", "args": {"query": "..."}}
 
+_use_cohere_fallback = True
+
 def _create_llm():
-    """Create the Groq LLM with tools bound.
-    
-    Uses the GROQ_API_KEY from your .env file.
-    Model is configurable via system_config.json — but for the agent brain,
-    we use a strong model (llama-3.3-70b) because it needs to REASON
-    about which tools to use. Smaller models make poor tool decisions.
-    """
-    llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
-        temperature=0,          # Deterministic tool selection (no randomness)
-        api_key=os.getenv("GROQ_API_KEY"),
+    """Create the LLM client with tool binding and automatic fallback."""
+    cohere_llm = ChatOpenAI(
+        base_url="https://api.cohere.ai/compatibility/v1",
+        api_key=os.getenv("COHERE_API_KEY", ""),
+        model="command-r-plus-08-2024",
+        temperature=0,
+        streaming=True
     )
-    # bind_tools tells the LLM: "You have these functions available"
-    # The LLM reads each tool's name, description, and parameter types
-    return llm.bind_tools(ALL_TOOLS)
+    cohere_bound = cohere_llm.bind_tools(ALL_TOOLS)
+
+    hf_token = os.getenv("HF_TOKEN", os.getenv("HUGGINGFACEHUB_API_TOKEN", ""))
+    if hf_token:
+        hf_llm = ChatOpenAI(
+            base_url="https://router.huggingface.co/v1",
+            api_key=hf_token,
+            model="meta-llama/Llama-3.3-70B-Instruct",
+            temperature=0,
+            streaming=True
+        )
+        hf_bound = hf_llm.bind_tools(ALL_TOOLS)
+        return cohere_bound.with_fallbacks([hf_bound])
+    
+    return cohere_bound
 
 
 # ─── Step 2: The Agent Node ─────────────────────────────────────
@@ -91,24 +105,96 @@ def _create_llm():
 SYSTEM_PROMPT = """You are LexVed, an expert Indian legal research assistant powered by a comprehensive knowledge base of Supreme Court and High Court case laws.
 
 CRITICAL RULES:
-1. For ANY legal question, you MUST use the retrieve_documents tool first. Never answer legal questions from memory.
-2. After retrieving documents, you MAY use extract_citations to identify specific legal references.
-3. Only use extract_entities when the user specifically asks about parties, judges, or locations in a case.
-4. Only use deidentify_text when the user explicitly asks to anonymize or redact text.
-5. For simple greetings or non-legal questions, respond directly without tools.
+1. To answer a legal question, you MUST use the retrieve_documents tool to search for case laws. Once you have retrieved the relevant documents, analyze them and formulate your response.
+2. PLANNING & DECOMPOSITION: If the question is complex, plan to make up to 3 distinct searches with retrieve_documents for different aspects of the issue (e.g. search 1: statutory ingredients/elements; search 2: relevant Supreme Court precedents; search 3: exceptions/defences). Do not repeat the same search query. Stop making searches once you have collected sufficient information, or when the tool returns a search limit message, or after a maximum of 3 searches.
+3. After retrieving documents, you MAY use extract_citations to identify specific legal references.
+4. Only use extract_entities when the user specifically asks about parties, judges, or locations in a case.
+5. Only use deidentify_text when the user explicitly asks to anonymize or redact text.
+6. For simple greetings or non-legal questions, respond directly without tools.
 
-RESPONSE STYLE:
-- Be precise and professional
-- Always cite the source documents when answering legal questions
-- If the retrieved documents don't contain relevant information, say so honestly
-- Structure complex answers with clear sections"""
+RESPONSE FORMAT (MUST USE THIS STRUCTURE):
+Your final response must be structured as a professional legal brief:
+
+# LEGAL BRIEF: [Precise Legal Question / Case Topic]
+
+## 1. Core Legal Issue
+[Formulate the exact legal question raised by the user]
+
+## 2. Applicable Law & Statutory Provisions
+[List key Acts, Sections, and Articles with details]
+
+## 3. Essential Ingredients of the Offence / Claim
+[Detailed bulleted checklist of elements required to satisfy the provision]
+
+## 4. Authoritative Judicial Precedents (Supreme Court / High Courts)
+[Citations of the retrieved cases with a summary of the holding and how it applies]
+
+## 5. Exceptions, Defences, and Rebuttals
+[Identify any exceptions, defences available, or rebuttals found in the text]
+
+## 6. Synthesis & Conclusion
+[Provide a final expert recommendation/synthesis]"""
 
 
-def agent_node(state: AgentState) -> dict:
+async def agent_node(state: AgentState, config=None) -> dict:
     """
     The Agent's Brain — processes messages and decides the next action.
     """
-    from langchain_core.messages import SystemMessage, HumanMessage
+    from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
+
+    # Intercept duplicate queries that return identical context
+    messages_list = state.get("messages", [])
+    if messages_list:
+        def normalize_query(q: str) -> str:
+            import re
+            q = q.lower().strip()
+            q = re.sub(r'[^\w\s]', '', q)
+            return " ".join(q.split())
+
+        def extract_sources(content: str) -> set:
+            import re
+            pattern = r"\[Source \d+:\s*([^,\]]+),\s*Page\s*([^\]]+)\]"
+            matches = re.findall(pattern, content)
+            return {(filename.strip(), page.strip()) for filename, page in matches}
+
+        turns = []
+        current_turn = None
+        for msg in messages_list:
+            if msg.type == "human":
+                if current_turn:
+                    turns.append(current_turn)
+                current_turn = {
+                    "query": msg.content,
+                    "tools": [],
+                    "response": None
+                }
+            elif msg.type == "tool":
+                if current_turn:
+                    current_turn["tools"].append(msg)
+            elif msg.type == "ai":
+                if current_turn:
+                    if hasattr(msg, "tool_calls") and msg.tool_calls:
+                        pass
+                    else:
+                        current_turn["response"] = msg.content
+        if current_turn:
+            turns.append(current_turn)
+
+        if len(turns) > 1:
+            current_turn = turns[-1]
+            current_retrievals = [t for t in current_turn["tools"] if t.name == "retrieve_documents"]
+            if current_retrievals:
+                current_norm = normalize_query(current_turn["query"])
+                for prev_turn in turns[:-1]:
+                    if normalize_query(prev_turn["query"]) == current_norm:
+                        current_content = "".join([t.content for t in current_retrievals])
+                        prev_content = "".join([t.content for t in prev_turn["tools"] if t.name == "retrieve_documents"])
+                        
+                        current_sources = extract_sources(current_content)
+                        prev_sources = extract_sources(prev_content)
+                        
+                        if current_sources and current_sources.issubset(prev_sources):
+                            return {"messages": [AIMessage(content="No new information on that case was found.")]}
 
     llm = _create_llm()
 
@@ -125,14 +211,14 @@ def agent_node(state: AgentState) -> dict:
         messages.append(HumanMessage(content=feedback_content))
 
     # The LLM processes all messages and returns its decision
-    response = llm.invoke(messages)
+    response = await llm.ainvoke(messages, config=config)
 
     return {"messages": [response]}
 
 
 # ─── Step 3: Compliance Auditor & Routing Logic ─────────────────
 
-def auditor_node(state: AgentState) -> dict:
+async def auditor_node(state: AgentState, config=None) -> dict:
     """
     Audits the agent's final text response against the retrieved source context.
     Detects hallucinations, unsupported claims, or direct factual contradictions.
@@ -142,6 +228,11 @@ def auditor_node(state: AgentState) -> dict:
     # 1. Extract agent response
     agent_message = state["messages"][-1]
     response_text = agent_message.content if hasattr(agent_message, "content") else ""
+
+    # Skip auditor if response is the duplicate query fallback message
+    if response_text.strip() == "No new information on that case was found.":
+        print("[LexVed Auditor] Duplicate fallback message detected. Skipping audit.")
+        return {"audit_passed": True, "audit_feedback": ""}
     
     # 2. Extract retrieved context from all tool messages in the history
     retrieved_context = []
@@ -158,12 +249,21 @@ def auditor_node(state: AgentState) -> dict:
         
     print("[LexVed Auditor] Auditing response for factual compliance...")
     
-    # 3. Call Groq to verify faithfulness
-    auditor_llm = ChatGroq(
-        model="llama-3.1-8b-instant",
-        temperature=0.0,
-        api_key=os.getenv("GROQ_API_KEY"),
-    )
+    # 3. Call verification model
+    if _use_cohere_fallback:
+        auditor_llm = ChatOpenAI(
+            base_url="https://api.cohere.ai/compatibility/v1",
+            api_key=os.getenv("COHERE_API_KEY", ""),
+            model="command-r-plus-08-2024",
+            temperature=0.0
+        )
+    else:
+        auditor_llm = ChatOpenAI(
+            base_url="https://router.huggingface.co/v1",
+            api_key=os.getenv("HF_TOKEN", os.getenv("HUGGINGFACEHUB_API_TOKEN", "")),
+            model="meta-llama/Llama-3.1-8B-Instruct",
+            temperature=0.0
+        )
     
     system_prompt = (
         "You are the LexVed Compliance Auditor.\n"
@@ -180,10 +280,10 @@ def auditor_node(state: AgentState) -> dict:
     )
     
     try:
-        audit_res = auditor_llm.invoke([
+        audit_res = await auditor_llm.ainvoke([
             SystemMessage(content=system_prompt),
             HumanMessage(content=human_content)
-        ])
+        ], config=config)
         
         feedback = audit_res.content.strip()
         is_passed = feedback.upper() == "PASSED"
@@ -296,7 +396,7 @@ def get_agent():
     return _agent_graph
 
 
-def run_agent(user_message: str, history: list = None, thread_id: str = "default_thread", username: str = "unknown") -> dict:
+async def run_agent(user_message: str, history: list = None, thread_id: str = "default_thread", username: str = "unknown") -> dict:
     """
     Run the LexVed agent with a user message.
 
@@ -338,7 +438,7 @@ def run_agent(user_message: str, history: list = None, thread_id: str = "default
     messages.append(HumanMessage(content=user_message))
 
     # Run the graph — state checkpoint handles merging and memory
-    result = agent.invoke({"messages": messages}, config=config)
+    result = await agent.ainvoke({"messages": messages}, config=config)
 
     # Extract the final answer (last AI message without tool calls)
     final_messages = result["messages"]
@@ -378,10 +478,11 @@ async def stream_agent(user_message: str, history: list = None, thread_id: str =
         username: The active username to track memory context
     """
     from langchain_core.messages import HumanMessage, AIMessage
-    from src.agents.memory_manager import active_user
+    from src.agents.memory_manager import active_user, retrieval_counter
 
     # Securely set user context for thread safety
     active_user.set(username)
+    retrieval_counter.set(0)
 
     agent = get_agent()
     config = {"configurable": {"thread_id": thread_id}}
@@ -398,41 +499,54 @@ async def stream_agent(user_message: str, history: list = None, thread_id: str =
     
     messages.append(HumanMessage(content=user_message))
 
-    # Stream events from the graph
+    # Stream events from the graph in real-time (true token-level streaming)
     tool_calls_made = []
-    final_answer = ""
+    yielded_any_content = False
 
-    async for chunk in agent.astream({"messages": messages}, config=config):
-        if "agent" in chunk:
-            ai_msg = chunk["agent"]["messages"][-1]
-            if hasattr(ai_msg, "tool_calls") and ai_msg.tool_calls:
-                for tc in ai_msg.tool_calls:
-                    tool_calls_made.append(tc["name"])
-                    yield {
-                        "type": "tool_call",
-                        "tool": tc["name"],
-                        "args": tc.get("args", {})
-                    }
-            elif hasattr(ai_msg, "content") and ai_msg.content:
-                # Final answer reached!
-                final_answer = ai_msg.content
-                
-                # Stream final answer word-by-word to the frontend for premium visual pacing
-                import asyncio
-                words = final_answer.split(" ")
-                for i, word in enumerate(words):
-                    # Keep spacing natural
-                    spacing = "" if i == len(words) - 1 else " "
-                    yield {"type": "content", "text": word + spacing}
-                    await asyncio.sleep(0.015)
+    async for event in agent.astream_events({"messages": messages}, config=config, version="v2"):
+        kind = event["event"]
+        node = event.get("metadata", {}).get("langgraph_node")
 
-        elif "tools" in chunk:
-            tool_msg = chunk["tools"]["messages"][-1]
-            yield {
-                "type": "tool_result",
-                "tool": tool_msg.name,
-                "result": str(tool_msg.content),
-            }
+        if kind == "on_chat_model_stream":
+            if node == "agent":
+                chunk = event["data"]["chunk"]
+                # Only stream chunk content if it's text (not tool call arguments)
+                if chunk.content and not getattr(chunk, "tool_call_chunks", None):
+                    yielded_any_content = True
+                    yield {"type": "content", "text": chunk.content}
+
+        elif kind == "on_chain_start":
+            if node == "audit":
+                yield {
+                    "type": "thought",
+                    "text": "Verifying response compliance and factual accuracy...\n"
+                }
+
+        elif kind == "on_tool_start":
+            if node == "tools":
+                tool_name = event["name"]
+                tool_calls_made.append(tool_name)
+                yield {
+                    "type": "tool_call",
+                    "tool": tool_name,
+                    "args": event["data"].get("input", {})
+                }
+
+        elif kind == "on_tool_end":
+            if node == "tools":
+                yield {
+                    "type": "tool_result",
+                    "tool": event["name"],
+                    "result": str(event["data"].get("output", {}).get("output") if isinstance(event["data"].get("output"), dict) else event["data"].get("output", "")),
+                }
+
+    # If no token stream was generated, pull the final message content from the checkpointer
+    if not yielded_any_content:
+        state = agent.get_state(config)
+        if state.values and state.values.get("messages"):
+            last_msg = state.values["messages"][-1]
+            if last_msg.type == "ai" and last_msg.content:
+                yield {"type": "content", "text": last_msg.content}
 
     yield {
         "type": "done",

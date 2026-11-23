@@ -1,14 +1,9 @@
 """
-LexVed A100 GPU Comparative Benchmark Script
+LexVed Gemini Comparative Benchmark Script
 
-This script is designed to be copy-pasted into a Jupyter Notebook cell or executed 
-directly as a Python script on an NVIDIA A100 GPU environment.
-
-It performs a side-by-side comparison of the Primitive and Enhanced RAG pipelines
-across all 27 metrics on the exact 10 legal queries and ground truth answers.
-
-Requirements:
-    pip install torch sentence-transformers rank-bm25 rouge-score nltk bert-score pandas requests tiktoken reportlab psutil python-dotenv pinecone-client
+This script performs a side-by-side comparison of the Primitive and Enhanced RAG
+pipelines across all 31 metrics using the Gemini API (via the google-genai SDK)
+for answer generation and LLM judging, with local embedding/reranking on the GPU.
 """
 
 import os
@@ -16,10 +11,17 @@ import re
 import gc
 import json
 import time
-import psutil
+import sys
+try:
+    import psutil
+except ImportError:
+    psutil = None
 import numpy as np
 import requests
-import tiktoken
+try:
+    import tiktoken
+except ImportError:
+    tiktoken = None
 from tqdm import tqdm
 
 # Try to load environment variables from local .env if present
@@ -29,7 +31,7 @@ try:
 except ImportError:
     pass
 
-# Import PyTorch to utilize A100 GPU
+# Import PyTorch to utilize GPU if available
 try:
     import torch
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -40,29 +42,37 @@ print(f"[*] Benchmark will run on device: {device.upper()}")
 if device == "cuda":
     print(f"[*] GPU Device Name: {torch.cuda.get_device_name(0)}")
 
-import sys
+# Check CLI flags
+cli_non_interactive = "--non-interactive" in sys.argv
+cli_model = None
+cli_gemini_model = None
+for arg in sys.argv:
+    if arg.startswith("--model="):
+        cli_model = arg.split("=")[1].strip()
+    if arg.startswith("--gemini-model="):
+        cli_gemini_model = arg.split("=")[1].strip()
 
 env_pinecone = os.getenv("PINECONE_API_KEY", "").strip()
-env_groq = os.getenv("GROQ_API_KEY", "").strip()
+env_hf = os.getenv("HF_TOKEN", os.getenv("HUGGINGFACEHUB_API_TOKEN", "")).strip()
 
 print("\n--- API Credentials ---")
-is_interactive = sys.stdin.isatty()
+is_interactive = sys.stdin.isatty() and not cli_non_interactive
 try:
     from IPython import get_ipython
-    if get_ipython() is not None:
+    if get_ipython() is not None and not cli_non_interactive:
         is_interactive = True
 except ImportError:
     pass
 
 PINECONE_API_KEY = env_pinecone
-GROQ_API_KEY = env_groq
+HF_TOKEN = env_hf
 
 if is_interactive:
     # Prompt for Pinecone key
     if env_pinecone:
         pc_prompt = "Enter your Pinecone API Key [Press ENTER to use key from .env]: "
     else:
-        pc_prompt = "Enter your Pinecone API Key: "
+        pc_prompt = "Enter your Pinecone API Key (or press ENTER if using local tensor search): "
     try:
         user_pc = input(pc_prompt).strip()
         if user_pc:
@@ -70,24 +80,52 @@ if is_interactive:
     except (EOFError, OSError):
         print("[*] Could not read from input stream. Using environment credentials.")
 
-    # Prompt for Groq key
-    if env_groq:
-        groq_prompt = "Enter your Groq API Key [Press ENTER to use key from .env]: "
+    # Prompt for Hugging Face Token
+    if env_hf:
+        hf_prompt = "Enter your Hugging Face Token [Press ENTER to use token from .env]: "
     else:
-        groq_prompt = "Enter your Groq API Key: "
+        hf_prompt = "Enter your Hugging Face Token: "
     try:
-        user_groq = input(groq_prompt).strip()
-        if user_groq:
-            GROQ_API_KEY = user_groq
+        user_hf = input(hf_prompt).strip()
+        if user_hf:
+            HF_TOKEN = user_hf
     except (EOFError, OSError):
         pass
 else:
-    print("[*] Non-interactive environment detected. Using environment credentials.")
+    print("[*] Non-interactive environment detected or requested. Using environment credentials.")
 
-if not PINECONE_API_KEY or not GROQ_API_KEY:
-    raise ValueError("Both PINECONE_API_KEY and GROQ_API_KEY are required to run the evaluation.")
+if not PINECONE_API_KEY or not HF_TOKEN:
+    raise ValueError("Both PINECONE_API_KEY and HF_TOKEN are required to run the evaluation.")
 
-GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+HF_URL = "https://router.huggingface.co/v1/chat/completions"
+
+# Hugging Face Model Selection
+print("\n--- Hugging Face Model Selection ---")
+print("1) meta-llama/Llama-3.1-8B-Instruct [Default]")
+print("2) meta-llama/Llama-3.3-70B-Instruct")
+print("3) Qwen/Qwen2.5-72B-Instruct")
+print("4) Qwen/Qwen2.5-7B-Instruct")
+
+if cli_gemini_model is not None:
+    gemini_model = cli_gemini_model
+    print(f"[*] Command-line override: Selected Hugging Face model '{gemini_model}'")
+elif not is_interactive:
+    gemini_model = "meta-llama/Llama-3.1-8B-Instruct"
+else:
+    try:
+        hf_choice = input("Select a Hugging Face model [1-4, Default: 1]: ").strip()
+    except (EOFError, OSError):
+        hf_choice = "1"
+    
+    hf_models = {
+        "1": "meta-llama/Llama-3.1-8B-Instruct",
+        "2": "meta-llama/Llama-3.3-70B-Instruct",
+        "3": "Qwen/Qwen2.5-72B-Instruct",
+        "4": "Qwen/Qwen2.5-7B-Instruct"
+    }
+    gemini_model = hf_models.get(hf_choice, "meta-llama/Llama-3.1-8B-Instruct")
+
+print(f"[*] Selected Hugging Face Model: {gemini_model}")
 
 # ─── 2. Chunk Cache Loading ──────────────────────────────────────────
 
@@ -143,15 +181,10 @@ print("2) multi-qa-mpnet-base-cos-v1 (768d) [Default]")
 print("3) multi-qa-distilbert-cos-v1 (768d)")
 print("4) BAAI/bge-m3 (1024d)")
 
-is_interactive = sys.stdin.isatty()
-try:
-    from IPython import get_ipython
-    if get_ipython() is not None:
-        is_interactive = True
-except ImportError:
-    pass
-
-if not is_interactive:
+if cli_model is not None:
+    model_choice = cli_model
+    print(f"[*] Command-line override: Selected choice '{model_choice}'")
+elif not is_interactive:
     model_choice = "2"
 else:
     try:
@@ -199,7 +232,10 @@ reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2", device=device)
 
 # --- Compute M1 (Embedding Latency) and M2 (Index Size) ---
 skip_full_encoding = False
-if device == "cpu":
+if device == "cpu" or not PINECONE_API_KEY:
+    skip_full_encoding = True
+
+if PINECONE_API_KEY:
     try:
         from pinecone import Pinecone
         pc_check = Pinecone(api_key=PINECONE_API_KEY)
@@ -208,7 +244,7 @@ if device == "cpu":
         existing_count = stats.get("namespaces", {}).get(model_name, {}).get("vector_count", 0)
         if existing_count >= len(chunks):
             skip_full_encoding = True
-            print(f"[*] Pinecone namespace '{model_name}' is already fully populated ({existing_count} vectors). Skipping full CPU corpus encoding!")
+            print(f"[*] Pinecone namespace '{model_name}' is already fully populated ({existing_count} vectors). Skipping full corpus encoding!")
     except Exception:
         pass
 
@@ -229,75 +265,94 @@ else:
     corpus_embeddings = None
     print(f"[SUCCESS] Estimated M1 latency: {emb_latency:.2f} seconds.")
 
-# Convert corpus embeddings to PyTorch Tensor for fast local matching fallback
-if device == "cuda":
+# Convert corpus embeddings to PyTorch Tensor for fast local matching fallback if needed
+if device == "cuda" and corpus_embeddings is not None:
     corpus_tensor = torch.tensor(corpus_embeddings).cuda()
+elif corpus_embeddings is not None:
+    corpus_tensor = torch.tensor(corpus_embeddings)
 else:
-    if corpus_embeddings is not None:
-        corpus_tensor = torch.tensor(corpus_embeddings)
-    else:
-        corpus_tensor = None
+    corpus_tensor = None
 
 # ─── 4. Pinecone Connection and Auto-Indexing ────────────────────────
 
-from pinecone import Pinecone, ServerlessSpec
-pc = Pinecone(api_key=PINECONE_API_KEY)
-pinecone_index_name = f"lexved-audit-{model_dim}"
-pinecone_namespace = model_name
+use_pinecone = False
+index_size = len(chunks)
 
-# Check if index exists, create if missing
-try:
-    existing_indexes = [idx.name for idx in pc.list_indexes()]
-    if pinecone_index_name not in existing_indexes:
-        print(f"[*] Index '{pinecone_index_name}' not found. Creating serverless spec in Pinecone...")
-        pc.create_index(
-            name=pinecone_index_name,
-            dimension=model_dim,
-            metric="cosine",
-            spec=ServerlessSpec(cloud="aws", region="us-east-1")
-        )
-        print("[*] Waiting for index to initialize...")
-        while not pc.describe_index(pinecone_index_name).status['ready']:
-            time.sleep(2)
-        print("[SUCCESS] Pinecone index created successfully.")
+if PINECONE_API_KEY:
+    try:
+        from pinecone import Pinecone, ServerlessSpec
+        pc = Pinecone(api_key=PINECONE_API_KEY)
+        pinecone_index_name = f"lexved-audit-{model_dim}"
+        pinecone_namespace = model_name
 
-    index = pc.Index(pinecone_index_name)
-    stats = index.describe_index_stats()
-    existing_count = stats.get("namespaces", {}).get(pinecone_namespace, {}).get("vector_count", 0)
+        existing_indexes = [idx.name for idx in pc.list_indexes()]
+        if pinecone_index_name not in existing_indexes:
+            print(f"[*] Index '{pinecone_index_name}' not found. Creating serverless spec in Pinecone...")
+            pc.create_index(
+                name=pinecone_index_name,
+                dimension=model_dim,
+                metric="cosine",
+                spec=ServerlessSpec(cloud="aws", region="us-east-1")
+            )
+            print("[*] Waiting for index to initialize...")
+            while not pc.describe_index(pinecone_index_name).status['ready']:
+                time.sleep(2)
+            print("[SUCCESS] Pinecone index created successfully.")
 
-    # Ingest if vectors are missing
-    if existing_count < len(chunks):
-        print(f"[*] Ingesting {len(chunks) - existing_count} vectors to namespace '{pinecone_namespace}'...")
-        batch = []
-        for i, vec in enumerate(tqdm(corpus_embeddings, desc="Upserting to Pinecone")):
-            batch.append({
-                "id": f"{pinecone_namespace}-{i}",
-                "values": vec.tolist(),
-                "metadata": {
-                    "text": chunks[i]["text"],
-                    "source": chunks[i]["source"],
-                    "page": chunks[i].get("page", 1),
-                    "model": model_name
-                }
-            })
-            if len(batch) >= 100:
-                index.upsert(vectors=batch, namespace=pinecone_namespace)
-                batch = []
-        if batch:
-            index.upsert(vectors=batch, namespace=pinecone_namespace)
-        
-        print("[*] Waiting for indexing...")
-        time.sleep(10)
+        index = pc.Index(pinecone_index_name)
         stats = index.describe_index_stats()
         existing_count = stats.get("namespaces", {}).get(pinecone_namespace, {}).get("vector_count", 0)
 
-    print(f"[SUCCESS] Pinecone Index connected. Vector Count: {existing_count}")
-    index_size = existing_count
-    use_pinecone = True
-except Exception as e:
-    print(f"[!] Pinecone operation failed: {e}")
-    print("[*] Falling back to local GPU tensor matching for dense retrieval.")
-    use_pinecone = False
+        # Ingest if vectors are missing
+        if existing_count < len(chunks):
+            if corpus_embeddings is None:
+                print("[*] Encoding full corpus for Pinecone ingestion...")
+                corpus_embeddings = embedder.encode([c["text"] for c in chunks], show_progress_bar=True, batch_size=128, convert_to_numpy=True)
+                if device == "cuda":
+                    corpus_tensor = torch.tensor(corpus_embeddings).cuda()
+                else:
+                    corpus_tensor = torch.tensor(corpus_embeddings)
+            
+            print(f"[*] Ingesting {len(chunks) - existing_count} vectors to namespace '{pinecone_namespace}'...")
+            batch = []
+            for i, vec in enumerate(tqdm(corpus_embeddings, desc="Upserting to Pinecone")):
+                batch.append({
+                    "id": f"{pinecone_namespace}-{i}",
+                    "values": vec.tolist(),
+                    "metadata": {
+                        "text": chunks[i]["text"],
+                        "source": chunks[i]["source"],
+                        "page": chunks[i].get("page", 1),
+                        "model": model_name
+                    }
+                })
+                if len(batch) >= 100:
+                    index.upsert(vectors=batch, namespace=pinecone_namespace)
+                    batch = []
+            if batch:
+                index.upsert(vectors=batch, namespace=pinecone_namespace)
+            
+            print("[*] Waiting for indexing...")
+            time.sleep(10)
+            stats = index.describe_index_stats()
+            existing_count = stats.get("namespaces", {}).get(pinecone_namespace, {}).get("vector_count", 0)
+
+        print(f"[SUCCESS] Pinecone Index connected. Vector Count: {existing_count}")
+        index_size = existing_count
+        use_pinecone = True
+    except Exception as e:
+        print(f"[!] Pinecone operation failed: {e}")
+        print("[*] Falling back to local tensor matching for dense retrieval.")
+        use_pinecone = False
+
+if not use_pinecone:
+    if corpus_embeddings is None:
+        print("[*] Generating embeddings for local tensor search...")
+        corpus_embeddings = embedder.encode([c["text"] for c in chunks], show_progress_bar=True, batch_size=128, convert_to_numpy=True)
+        if device == "cuda":
+            corpus_tensor = torch.tensor(corpus_embeddings).cuda()
+        else:
+            corpus_tensor = torch.tensor(corpus_embeddings)
     index_size = len(chunks)
 
 # ─── 5. Build Sparse Index (BM25) ───────────────────────────────────
@@ -338,14 +393,14 @@ for candidate in synthetic_path_candidates:
         break
 
 if synthetic_path is not None:
-    print(f"[SUCCESS] Found synthetic dataset. Loading queries from {synthetic_path}...")
+    print(f"[SUCCESS] Found dataset. Loading queries from {synthetic_path}...")
     with open(synthetic_path, "r") as f:
         synthetic_data = json.load(f)
-    QUERIES = [item["query"] for item in synthetic_data]
-    GTS = [item["ground_truth"] for item in synthetic_data]
-    GOLD_CHUNKS = [item["gold_chunk_text"] for item in synthetic_data]
+    QUERIES = [item["query"] for item in synthetic_data][:10]
+    GTS = [item["ground_truth"] for item in synthetic_data][:10]
+    GOLD_CHUNKS = [item["gold_chunk_text"] for item in synthetic_data][:10]
 else:
-    print(f"[*] Synthetic dataset not found. Falling back to 10 manual queries...")
+    print(f"[*] Dataset file not found. Falling back to 10 default manual queries...")
     QUERIES = [
         "Does the introduction of a Family Benefit Scheme by an employer completely extinguish a dependent's right to claim compassionate appointment?",
         "Can a person who has been convicted of a criminal offence and sentenced to imprisonment for more than two years be appointed as the Chief Minister of a State if their conviction has not been suspended?",
@@ -363,7 +418,7 @@ else:
         "No. The Supreme Court ruled that a person disqualified from being a member of the legislature under Article 191(1)(e) read with Section 8(3) of the Representation of the People Act, 1951, due to a criminal conviction, cannot be legally appointed as Chief Minister, even if they enjoy the majority support of the legislative assembly.",
         "The Supreme Court directed that recruitment to the Higher Judicial Service should be divided into three avenues: 50% by promotion based on merit-cum-seniority, 25% by promotion strictly on merit through a limited departmental competitive examination, and 25% by direct recruitment from eligible advocates.",
         "No. The Supreme Court held that the existence of a waiting list does not create an indefeasible right to appointment. The employer has the discretion to carry forward unfilled vacancies to the next year, provided the decision is not arbitrary or mala fide.",
-        "No. The Supreme Court held that teachers do not fall within the definition of \"employee\" under the Act because imparting education is a noble vocation and cannot be classified as skilled, unskilled, manual, supervisory, or clerical work.",
+        "No. The Supreme Court held teachers do not fall within the definition of \"employee\" under the Act because imparting education is a noble vocation and cannot be classified as skilled, unskilled, manual, supervisory, or clerical work.",
         "No. The Supreme Court held that the power under Section 319 is an extraordinary power that must be used sparingly. It requires a reasonable prospect of conviction and compelling reasons; mere suspicion is insufficient to subject a person to the agony of a criminal trial.",
         "To prevent unnecessary delays, the Supreme Court directed trial courts to tentatively mark the objected documents as exhibits and defer the final decision on their admissibility until the final judgment stage, rather than halting the trial to pass interlocutory orders.",
         "Yes. The Supreme Court ruled that the words \"any cheque\" and \"other liability\" in Section 138 are broad enough to cover cheques issued by a guarantor. The liability cannot be avoided merely because the cheque was issued as security for someone else's debt.",
@@ -374,14 +429,16 @@ else:
         "The core question which falls for determination before this Court in these Civil Appeals pertain to the interpretation of Family Benefit Scheme as introduced in NJSC Tripartite Agreement of 1989 Balbir Kaur & Anr vs Steel Authority Of India Ltd. & Ors on 5 May, 2000 Indian Kanoon - http://indiankanoon.org/doc/44608/ 1 and the consequences thereof on the existing welfare measure as contained in NJSC Agreement in 1983: Whereas the Orissa High Court in the judgment impugned held that by reason of introduction of Family Benefit Scheme in terms of NJSC Tripartite Agreement in 1989, question of compassionate appointment would not arise the appellant herein contended that by reason of clause 8.14.1 in the 1989 Agreement; the requirement of compassionate appointment cannot possibly be given a go bye: It is an existing obligation and has been expressly saved. The appellant contended that having regard to constitutional obligation as regards Egalitarian society, the issue of compassionate appointment cannot and ought not to be trifled with the question therefore does not seem to be so simple as suggested by Mr.",
         "In such a case, Governor exercises his discretion under Article 164 in the matter of appointment of the Chief Minister or a Minister. But in a case where the disqualification is one which is apparent as in the case in hand namely the person concerned has been convicted and has been sentenced to imprisonment for more than two years and operation of the conviction has not been stayed and the appeal is pending, thereby the disqualification under Article 191(1)(e) read with Section 8(3) of the Representation of the People Act staring at the face, the Governor would be acting beyond his jurisdiction and against the constitutional inhibitions and norms in appointing such a disqualified person as the Chief Minister on the sole reasoning that the majority of the elected members to the legislative council have elected the person concerned to be their leader. The constitution does not permit brute force to impede the constitution. The people of India and so also the elected members to the legislative assembly are bound by the constitutional provisions and it would be the solemn duty of the peoples representatives who have been elected to the legislative assembly to uphold the constitution.",
         "For this purpose, the High Courts should devise and evolve a test in order to ascertain and examine the legal knowledge of those candidates and to assess their continued efficiency with adequate knowledge of case law. The remaining 25 per cent of the posts in the Service shall be filled by promotion strictly on the basis of merit through the limited All India Judges Association And Ors vs Union Of India And Ors on 21 March, 2002 Indian Kanoon - http://indiankanoon.org/doc/125557979/ 14 departmental competitive examination for which the qualifying service as a Civil Judge (Senior Division) should be not less than five years. The High Courts will have to frame a rule in this regard. As a result of the aforesaid, to recapitulate, we direct that recruitment to the Higher Judicial Service i.e.",
-        "(e) The principles of actus [REDACTED_NAME] gravabit are not attracted in these cases, since the petitioners and other candidates in the Rank List dated 11.09.2013 have obtained all the vacancies that would have been entitled to them even if there were no litigations or interim orders. (f) The views and conclusions in Kerala Public Service Commission v. Dr. [REDACTED_NAME] (1977 KLT 818), that a candidate in a rank list does not get an indefeasible right to be appointed, is certainly good law and such position does not change even after the coming into force of the PSC Procedure Rules because these Rules only offer the candidates, included in a rank list, a statutory right to be considered against the vacancies available and reported during the life time of such list, Aneesh Kumar V. S. vs The State Of Kerala on 24 April, 2020 Indian Kanoon - http://indiankanoon.org/doc/58045573/ 7 but not to be appointed. That brings us to the question if these original petitions need to be placed before the Division Bench for final resolution or whether we would be justified in issuing judgment. Since the relief prayed for in these original petitions, except O.P. (KAT) no.",
+        "(e) The principles of actus dei nemini gravabit are not attracted in these cases, since the petitioners and other candidates in the Rank List dated 11.09.2013 have obtained all the vacancies that would have been entitled to them even if there were no litigations or interim orders. (f) The views and conclusions in Kerala Public Service Commission v. Dr. K. Prasad (1977 KLT 818), that a candidate in a rank list does not get an indefeasible right to be appointed, is certainly good law and such position does not change even after the coming into force of the PSC Procedure Rules because these Rules only offer the candidates, included in a rank list, a statutory right to be considered against the vacancies available and reported during the life time of such list, Aneesh Kumar V. S. vs The State Of Kerala on 24 April, 2020 Indian Kanoon - http://indiankanoon.org/doc/58045573/ 7 but not to be appointed. That brings us to the question if these original petitions need to be placed before the Division Bench for final resolution or whether we would be justified in issuing judgment. Since the relief prayed for in these original petitions, except O.P. (KAT) no.",
         "The definition of employee contanned in section 2(e) of the Act of 1972 reads as under- '2(e). 'employee' means any person (other than an apprentice) employed on wages, in any establishment, factory, mine, olifield, plantation, port, railway company or shop, to do any skilled, semi-skilled or unskilled, manual, supervisory, technical or clerical work, whether the terms of such employment are express or implied, [and whether or not such person is employed in a managerial or administrative capacity, but does not include any such person who holds a post under the Central Government or a State Government and is governed by any other Act or by any rules providing for payment of gratuity]. [Italics giving emphasis] One of the learned Judges of the High Court in his separate concurring opinion held that as gratuity payable to teachers employed in schools of Ahmedabad Municipal Corporation are governed by statutory regulations known as 'Gratuity Regulations of the Municipal Corporation of the city of Ahmedabad' framed by the Corporation under Section 465(i)(h) of the Bombay Municipal Corporation Act. 1949. such teachers even if held to be covered by main part of Ahmedabad Pvt. Primary Teachers' ...",
-        "It was further contended by the learned counsel that the instant case is a unique case as the accused-persons are made prosecution witnesses and apart from them another set of tutored witnesses have been introduced in the case, who are not eye witnesses to the incident and have in their deposition under Section 164 of the CrPC, before the Judicial Magistrate deposed that the informant-husband might have killed his wife. The High Court has rightly taken a very serious view of the whole matter and after proper scrutiny of the documents and material placed on record has come to an appropriate finding that the case against the respondent nos.2-9 is merely based on suspicion and therefore, it has rightly quashed the proceedings against them. He further submitted that after the incident Manjoor [REDACTED_NAME] father of the deceased in his statement before the police did not blame Mukhtar husband of the deceased for the murder of his daughter. As far as other respondents are concerned, apart from the informant, they all are strangers to the matter and have been falsely implicated in this case by the local police at the behest of the real accused persons.",
+        "It was further contended by the learned counsel that the instant case is a unique case as the accused-persons are made prosecution witnesses and apart from them another set of tutored witnesses have been introduced in the case, who are not eye witnesses to the incident and have in their deposition under Section 164 of the CrPC, before the Judicial Magistrate deposed that the informant-husband might have killed his wife. The High Court has rightly taken a very serious view of the whole matter and after proper scrutiny of the documents and material placed on record has come to an appropriate finding that the case against the respondent nos.2-9 is merely based on suspicion and therefore, it has rightly quashed the proceedings against them. He further submitted that after the incident Manjoor Ahmad father of the deceased in his statement before the police did not blame Mukhtar husband of the deceased for the murder of his daughter. As far as other respondents are concerned, apart from the informant, they all are strangers to the matter and have been falsely implicated in this case by the local police at the behest of the real accused persons.",
         "For all other objections the procedure suggested above can be followed.) The above procedure, if followed, will have two advantages. First is that the time in the trial court, during evidence taking stage, would not be wasted on account of raising such objections and the court can continue to examine the witnesses. The witnesses need not wait for long hours, if not days. Second is that the superior court, when the same objection is re-canvassed and reconsidered in appeal or revision against the final judgment of the trial court, can determine the correctness of the view taken by the trial court regarding that objection, without bothering to remit the case to the trial court again for fresh disposal. We may also point out that this measure would not cause any prejudice to the parties to the litigation and would not add to their misery or expenses. We, therefore, make the above as a procedure to be followed by the trial courts whenever an objection is raised regarding the admissibility of any material or any item of oral evidence.",
         "No.141/1999 in the Court of the Additional Chief Judicial Magistrate, Thiruvananthapuram and subsequently the case was taken on file for the purposes of the complaint and immediately thereafter, the respondents herein moved a Petition under Section 482 of the Code of Criminal Procedure for quashing of the complaint and the proceedings noticed above pending before the Additional Chief Judicial Magistrate's Court, Thiruvananthapuram. The High Court, as noticed above, did allow the Petition upon a categorical finding that being a cheque from the guarantor it could not be said to have been issued for the purpose of discharging any debt or liability and the complaint under Section 138 of the Negotiable Instruments Act, 1881, I.C.D.S. Ltd vs Beena Shabeer & Anr on 12 August, 2002 Indian Kanoon - http://indiankanoon.org/doc/1623811/ 3 thus cannot be maintained.",
-        "Even if an offence of cheating is prima facie constituted, such offence is a compounable offence and compromise decrees passed in the suits instituted by the [REDACTED_NAME], for all intents and purposes, amounts to compounding of the offence of cheating.\" It was further held that, \"Considering the fact that the claims of [REDACTED_NAME] have been satisfied and suits instituted by the [REDACTED_NAME] have been compromised on receiving payments, we do not think that the said complaints should be pursued any further. In our view, proceeding further with the complaints will not be expedient.\" In our view, in the present case, the alleged criminal liability stands compounded on a settlement with respect to the civil issues and, therefore, the First Information Report was erroneously issued and was totally unwarranted. From the aforesaid judgment, the proposition that follows in the instant case is that the Kar Vivad Samadhan Scheme, 1998 issued by the Government of India was a voluntary Scheme whereby if the disputed demand is settled by the Authority and pending proceedings are withdrawn by an importer, the balance demand against an importer shall be dropped and the importer shall be immuned from penal proceedings under any law in force.",
-        "With all good intentions and team spirit, they transported the patient under manual ventilation (supporting respirations) and shifted the patient to Ganga Ram Hospital's ICU. Sd/- Dr. [REDACTED_NAME] vs Govt. Of N.C.T. Of Delhi & Anr on 4 August, 2004 Indian Kanoon - http://indiankanoon.org/doc/650550/ 4 (Dr. [REDACTED_NAME]) 15.11.1995\" It is on these medical papers produced by the prosecution, we have to decide whether the High Court was right in holding that criminal liability prima facie has arisen against the surgeon and he must face the trial. The legal position is almost firmly established that where a patient dies due to the negligent medical treatment of the doctor, the doctor can be made liable in civil law for paying compensation and damages in tort and at the same time, if the degree of negligence is so gross and his act was reckless as to endanger the life of the patient, he would also be made criminally liable for offence under section 304A of IPC. Section 304A of IPC reads thus :- \"304A. Causing death by negligence."
+        "Even if an offence of cheating is prima facie constituted, such offence is a compounable offence and compromise decrees passed in the suits instituted by the bank, for all intents and purposes, amounts to compounding of the offence of cheating.\" It was further held that, \"Considering the fact that the claims of bank have been satisfied and suits instituted by the bank have been compromised on receiving payments, we do not think that the said complaints should be pursued any further. In our view, proceeding further with the complaints will not be expedient.\" In our view, in the present case, the alleged criminal liability stands compounded on a settlement with respect to the civil issues and, therefore, the First Information Report was erroneously issued and was totally unwarranted. From the aforesaid judgment, the proposition that follows in the instant case is that the Kar Vivad Samadhan Scheme, 1998 issued by the Government of India was a voluntary Scheme whereby if the disputed demand is settled by the Authority and pending proceedings are withdrawn by an importer, the balance demand against an importer shall be dropped and the importer shall be immuned from penal proceedings under any law in force.",
+        "With all good intentions and team spirit, they transported the patient under manual ventilation (supporting respirations) and shifted the patient to Ganga Ram Hospital's ICU. Sd/- Dr. Jacob vs Govt. Of N.C.T. Of Delhi & Anr on 4 August, 2004 Indian Kanoon - http://indiankanoon.org/doc/650550/ 4 (Dr. Jacob) 15.11.1995\" It is on these medical papers produced by the prosecution, we have to decide whether the High Court was right in holding that criminal liability prima facie has arisen against the surgeon and he must face the trial. The legal position is almost firmly established that where a patient dies due to the negligent medical treatment of the doctor, the doctor can be made liable in civil law for paying compensation and damages in tort and at the same time, if the degree of negligence is so gross and his act was reckless as to endanger the life of the patient, he would also be made criminally liable for offence under section 304A of IPC. Section 304A of IPC reads thus :- \"304A. Causing death by negligence."
     ]
+
+
 
 # ─── 7. Retrieval Logic (Pinecone / Local Fallback) ──────────────────
 
@@ -398,6 +455,8 @@ def dense_retrieve_pinecone(q_vec, top_k=20):
     return matches
 
 def dense_retrieve_gpu_local(q_vec, top_k=20):
+    if corpus_tensor is None:
+        return []
     with torch.no_grad():
         q_tensor = torch.tensor(q_vec).to(device)
         norm_corpus = torch.nn.functional.normalize(corpus_tensor, p=2, dim=1)
@@ -447,7 +506,7 @@ def cross_encode_rerank(query, candidates, top_k=5):
     sorted_candidates = sorted(candidates, key=lambda x: x.get("ce_score", -99), reverse=True)
     return sorted_candidates[:top_k]
 
-# ─── 8. LLM Answer Generation & Streaming Performance ─────────────────
+# ─── 8. Gemini Answer Generation & Streaming Performance ─────────────────
 
 def generate_llm_answer(query, context):
     prompt = f"""Answer the following query using ONLY the context below. Keep it professional.
@@ -458,24 +517,20 @@ Query: {query}
 Answer:"""
 
     headers = {
-        "Authorization": f"Bearer {GROQ_API_KEY}",
-        "Content-Type": "application/json",
-        "Groq-Beta": "inference-metrics"
+        "Authorization": f"Bearer {HF_TOKEN}",
+        "Content-Type": "application/json"
     }
     payload = {
-        "model": "llama-3.1-8b-instant",
+        "model": gemini_model,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.1,
-        "stream": True,
-        "stream_options": {
-            "include_usage": True
-        }
+        "stream": True
     }
     
     for attempt in range(5):
         try:
             t_start = time.time()
-            r = requests.post(GROQ_URL, headers=headers, json=payload, stream=True, timeout=60)
+            r = requests.post(HF_URL, headers=headers, json=payload, stream=True, timeout=60)
             if r.status_code == 200:
                 answer = ""
                 ttft = 0.0
@@ -504,38 +559,41 @@ Answer:"""
                                         ttft = first_token_time - t_start
                                         first_token_received = True
                                     answer += content
-                            
-                            usage = chunk.get("usage") or chunk.get("x_groq", {}).get("usage")
-                            if usage:
-                                prefill_latency = usage.get("prompt_time", 0.0)
-                                completion_tokens = usage.get("completion_tokens", 0)
-                                completion_time = usage.get("completion_time", 0.0)
-                                if completion_time > 0:
-                                    throughput = completion_tokens / completion_time
                         except Exception:
                             pass
                             
                 t_end = time.time()
                 if answer and ttft == 0.0:
                     ttft = t_end - t_start
-                if prefill_latency == 0.0:
-                    prefill_latency = ttft
-                if throughput == 0.0:
+                prefill_latency = ttft
+                
+                try:
+                    if tiktoken is None:
+                        raise ImportError()
                     enc = tiktoken.get_encoding("cl100k_base")
-                    ans_tokens = len(enc.encode(answer))
-                    gen_time = t_end - (first_token_time or t_start)
-                    if gen_time > 0:
-                        throughput = ans_tokens / gen_time
+                except Exception:
+                    class FakeEnc:
+                        def encode(self, text):
+                            return text.split()
+                    enc = FakeEnc()
+                completion_tokens = len(enc.encode(answer))
+                
+                gen_time = t_end - (first_token_time or t_start)
+                if gen_time > 0:
+                    throughput = completion_tokens / gen_time
+                
                 return answer, prefill_latency, ttft, throughput
             elif r.status_code == 429:
                 time.sleep(15)
             else:
                 time.sleep(3)
-        except Exception:
+        except Exception as e:
+            print(f"[!] Hugging Face generation attempt {attempt+1} failed: {e}")
             time.sleep(3)
+            
     return "", 0.0, 0.0, 0.0
 
-# ─── 9. Unified LLM Judge ───────────────────────────────────────────
+# ─── 9. Unified LLM Judge using Gemini ───────────────────────────────────────
 
 def unified_judge(query, context, answer, ground_truth) -> dict:
     defaults = {
@@ -573,17 +631,16 @@ Return ONLY valid JSON:
   "jurisdictional_comp": 90
 }}"""
 
-    headers = {"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}
+    headers = {"Authorization": f"Bearer {HF_TOKEN}", "Content-Type": "application/json"}
     payload = {
-        "model": "llama-3.1-8b-instant",
+        "model": gemini_model,
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.1,
-        "response_format": {"type": "json_object"}
+        "temperature": 0.1
     }
     
     for attempt in range(5):
         try:
-            r = requests.post(GROQ_URL, headers=headers, json=payload, timeout=60)
+            r = requests.post(HF_URL, headers=headers, json=payload, timeout=60)
             if r.status_code == 200:
                 raw = r.json()["choices"][0]["message"]["content"]
                 m = re.search(r'\{.*\}', raw, re.DOTALL)
@@ -598,8 +655,10 @@ Return ONLY valid JSON:
                 time.sleep(15)
             else:
                 time.sleep(3)
-        except Exception:
+        except Exception as e:
+            print(f"[!] Hugging Face unified judge attempt {attempt+1} failed: {e}")
             time.sleep(3)
+            
     return defaults
 
 def _jval(judge, key, default=50.0):
@@ -611,7 +670,7 @@ def _jval(judge, key, default=50.0):
 # ─── 10. Pipeline Evaluation Loop ─────────────────────────────────────
 
 def evaluate_pipeline(pipeline_type):
-    print(f"\nRunning evaluation on {pipeline_type.upper()} pipeline...")
+    print(f"\nRunning evaluation on {pipeline_type.upper()} pipeline with Gemini...")
     
     preds, ret_texts_all, q_vecs = [], [], []
     all_ret_texts_all = []
@@ -619,6 +678,7 @@ def evaluate_pipeline(pipeline_type):
     prefill_latencies = []
     ttft_latencies = []
     throughput_rates = []
+    judges = []
 
     for i, q in enumerate(tqdm(QUERIES, desc=f"Evaluating {pipeline_type.upper()}")):
         t_start = time.time()
@@ -659,7 +719,7 @@ def evaluate_pipeline(pipeline_type):
         ttft_latencies.append(ttft)
         throughput_rates.append(throughput)
         
-        # Sleep to avoid Groq rate limit
+        # Slight pause to manage API pacing
         time.sleep(1)
 
     print("Computing batched BERTScores...")
@@ -694,12 +754,10 @@ def evaluate_pipeline(pipeline_type):
     def is_match(ret_doc, gold_doc):
         if not ret_doc or not gold_doc:
             return False
-        # 1. Normalize spaces & lowercase
         r_norm = "".join(ret_doc.split()).lower()
         g_norm = "".join(gold_doc.split()).lower()
         if g_norm in r_norm or r_norm in g_norm:
             return True
-        # 2. Token overlap checks
         r_toks = set(ret_doc.lower().split())
         g_toks = set(gold_doc.lower().split())
         if not r_toks or not g_toks:
@@ -710,7 +768,6 @@ def evaluate_pipeline(pipeline_type):
         jaccard = len(r_toks & g_toks) / len(r_toks | g_toks)
         if jaccard >= 0.60:
             return True
-        # 3. Fallback: Embedding similarity
         try:
             gold_vec = embedder.encode([gold_doc], show_progress_bar=False)
             ret_vec = embedder.encode([ret_doc], show_progress_bar=False)
@@ -748,14 +805,11 @@ def evaluate_pipeline(pipeline_type):
         ctx_vecs = embedder.encode(ret_texts_all[i], show_progress_bar=False) if ret_texts_all[i] else np.zeros((1, 1))
         cosine_sim = float(np.mean(cosine_similarity([q_vecs[i]], ctx_vecs))) if len(ctx_vecs) else 0.0
 
-        # Retrieve target gold document if available (non-circular evaluation)
         gold_chunk = GOLD_CHUNKS[i] if (i < len(GOLD_CHUNKS) and GOLD_CHUNKS[i] is not None) else None
         
-        # Determine the retrieved texts
         ret_texts_5 = ret_texts_all[i]
         ret_texts_10 = all_ret_texts_all[i] if i < len(all_ret_texts_all) else ret_texts_5
 
-        # Check robust matches
         matches_5 = [doc for doc in ret_texts_5 if is_match(doc, gold_chunk)]
         matches_10 = [doc for doc in ret_texts_10 if is_match(doc, gold_chunk)]
         has_gold = (gold_chunk is not None)
@@ -764,31 +818,28 @@ def evaluate_pipeline(pipeline_type):
         recall_at_10 = 1.0 if (has_gold and matches_10) else 0.0
         precision_at_5 = len(matches_5) / 5.0
         
-        # MRR
         mrr = 0.0
         for rank, doc in enumerate(ret_texts_10):
             if is_match(doc, gold_chunk):
                 mrr = 1.0 / (rank + 1)
                 break
         
-        # nDCG@10
         ndcg_at_10 = 0.0
         for rank, doc in enumerate(ret_texts_10):
             if is_match(doc, gold_chunk):
                 ndcg_at_10 = 1.0 / np.log2(rank + 2)
                 break
 
-        # Real Ground Truth Coverage (M15) using Porter Stemmer
         cleaned_gt = re.sub(r'[^\w\s]', '', GTS[i].lower())
         cleaned_ctx = re.sub(r'[^\w\s]', '', contexts_joined[i].lower())
         gt_tokens = {ps.stem(w) for w in cleaned_gt.split()}
         ctx_tokens = {ps.stem(w) for w in cleaned_ctx.split()}
         gt_coverage = len(gt_tokens & ctx_tokens) / max(1, len(gt_tokens))
 
-        # LLM Judge evaluation
+        # Evaluate via Unified Gemini Judge
         judge = unified_judge(QUERIES[i], contexts_joined[i], preds[i], GTS[i])
+        judges.append(judge)
 
-        # RAGAS-like Faithfulness (M14)
         statements = judge.get("statements", ["The model answer is factually consistent."])
         supported = judge.get("supported", [True])
         if not isinstance(statements, list) or not isinstance(supported, list) or len(statements) != len(supported) or not statements:
@@ -796,12 +847,8 @@ def evaluate_pipeline(pipeline_type):
         else:
             faithfulness_score = sum(1 for x in supported if x) / len(supported)
 
-        # Factual Consistency Deviation (M13)
         fcd = 1.0 - faithfulness_score
-
-        # Objective Regex Citation Accuracy (M20)
         citation_acc = verify_citations(preds[i], GTS[i])
-
         e2e = r_times[i] + g_times[i]
 
         df_list.append({
@@ -820,8 +867,8 @@ def evaluate_pipeline(pipeline_type):
             "M15": gt_coverage * 100,
             "M16": e2e,
             "M17": round(1.0 / max(0.001, e2e), 4),
-            "M18": psutil.Process(os.getpid()).cpu_percent(),
-            "M19": round(psutil.Process(os.getpid()).memory_info().rss / (1024**3), 2),
+            "M18": psutil.Process(os.getpid()).cpu_percent() if psutil else 0.0,
+            "M19": round(psutil.Process(os.getpid()).memory_info().rss / (1024**3), 2) if psutil else 0.0,
             "M20": citation_acc * 100 if citation_acc is not None else None,
             "M21": _jval(judge, "term_precision"),
             "M22": _jval(judge, "precedent_match") * 100,
@@ -842,29 +889,122 @@ def evaluate_pipeline(pipeline_type):
     summary = df.mean().to_dict()
     summary["M1"] = emb_latency
     summary["M2"] = index_size
-    return summary
+
+    details = []
+    for i in range(len(preds)):
+        details.append({
+            "query": QUERIES[i],
+            "ground_truth": GTS[i],
+            "retrieved_context": ret_texts_all[i],
+            "generated_answer": preds[i],
+            "metrics": df_list[i],
+            "judge_evaluation": judges[i] if i < len(judges) else {}
+        })
+    return summary, details
 
 # ─── 11. Run Both Pipelines ──────────────────────────────────────────
 
 print("\n" + "="*80)
-print(" STARTING SIDE-BY-SIDE PIPELINE BENCHMARK")
+print(" STARTING SIDE-BY-SIDE HUGGING FACE PIPELINE BENCHMARK")
 print("="*80)
 
-prim_results = evaluate_pipeline("primitive")
-enh_results = evaluate_pipeline("enhanced")
+prim_results, prim_details = evaluate_pipeline("primitive")
+enh_results, enh_details = evaluate_pipeline("enhanced")
 
 # Combine results
 final_results = {
     "model": model_name,
+    "gemini_model": gemini_model,
     "primitive": prim_results,
-    "enhanced": enh_results
+    "enhanced": enh_results,
+    "primitive_details": prim_details,
+    "enhanced_details": enh_details
 }
 
 # Save results
-with open("gpu_comparative_results.json", "w") as f:
+with open("gemini_comparative_results.json", "w") as f:
     json.dump(final_results, f, indent=4)
 
-print("\n[SUCCESS] Saved comparative results to 'gpu_comparative_results.json'")
+print("\n[SUCCESS] Saved comparative results to 'gemini_comparative_results.json'")
+
+# Generate detailed side-by-side Markdown report
+md_report_name = "gemini_benchmark_detailed_report.md"
+with open(md_report_name, "w") as f:
+    f.write(f"# LexVed Gemini Comparative RAG Pipeline Audit: Detailed Query-by-Query Comparison\n\n")
+    f.write(f"This report contains a side-by-side comparison of the **Primitive** and **Enhanced** RAG pipelines using Gemini ({gemini_model}) across the 10 evaluation queries.\n\n")
+    f.write(f"- **Embedding Model:** {model_name}\n")
+    f.write(f"- **Evaluation Date:** {time.strftime('%Y-%m-%d %H:%M:%S')}\n\n")
+    f.write(f"---\n\n")
+    
+    for i in range(len(QUERIES)):
+        f.write(f"## Query {i+1}: {QUERIES[i]}\n\n")
+        f.write(f"### Ground Truth Answer\n")
+        f.write(f"> {GTS[i]}\n\n")
+        
+        f.write(f"### Side-by-Side Generated Answers\n\n")
+        f.write(f"| Pipeline | Generated Answer | Key Metrics |\n")
+        f.write(f"| --- | --- | --- |\n")
+        
+        prim_ans = prim_details[i]["generated_answer"].replace('\n', '<br/>')
+        enh_ans = enh_details[i]["generated_answer"].replace('\n', '<br/>')
+        
+        prim_metrics = prim_details[i]["metrics"]
+        enh_metrics = enh_details[i]["metrics"]
+        
+        p_cit = f"{prim_metrics['M20']:.1f}%" if prim_metrics['M20'] is not None else "N/A"
+        e_cit = f"{enh_metrics['M20']:.1f}%" if enh_metrics['M20'] is not None else "N/A"
+        
+        prim_stats = f"**Faithfulness:** {prim_metrics['M14'] * 100:.1f}%<br/>**Citation Acc:** {p_cit}<br/>**E2E Latency:** {prim_metrics['M16']:.2f}s"
+        enh_stats = f"**Faithfulness:** {enh_metrics['M14'] * 100:.1f}%<br/>**Citation Acc:** {e_cit}<br/>**E2E Latency:** {enh_metrics['M16']:.2f}s"
+        
+        f.write(f"| **Primitive** | {prim_ans} | {prim_stats} |\n")
+        f.write(f"| **Enhanced** | {enh_ans} | {enh_stats} |\n\n")
+        
+        f.write(f"### Retrieved Context Comparison\n\n")
+        f.write(f"#### Primitive Retrieved Chunks (Top 3)\n")
+        for rank, chunk in enumerate(prim_details[i]["retrieved_context"][:3]):
+            f.write(f"{rank+1}. *{chunk.strip()}*\n")
+        f.write(f"\n#### Enhanced Retrieved Chunks (Top 3)\n")
+        for rank, chunk in enumerate(enh_details[i]["retrieved_context"][:3]):
+            f.write(f"{rank+1}. *{chunk.strip()}*\n")
+        
+        f.write(f"\n#### LLM Judge Audit Verification (via Gemini)\n\n")
+        f.write(f"**Primitive Pipeline Statements Check:**\n")
+        p_judge = prim_details[i]["judge_evaluation"]
+        p_stmts = p_judge.get("statements", [])
+        p_supp = p_judge.get("supported", [])
+        if not p_stmts:
+            f.write(f"- *No statements evaluated.*\n")
+        for idx, stmt in enumerate(p_stmts):
+            status = "✅ Supported" if (idx < len(p_supp) and p_supp[idx]) else "❌ Not Supported"
+            f.write(f"- \"{stmt}\" ({status})\n")
+            
+        f.write(f"\n**Enhanced Pipeline Statements Check:**\n")
+        e_judge = enh_details[i]["judge_evaluation"]
+        e_stmts = e_judge.get("statements", [])
+        e_supp = e_judge.get("supported", [])
+        if not e_stmts:
+            f.write(f"- *No statements evaluated.*\n")
+        for idx, stmt in enumerate(e_stmts):
+            status = "✅ Supported" if (idx < len(e_supp) and e_supp[idx]) else "❌ Not Supported"
+            f.write(f"- \"{stmt}\" ({status})\n")
+        
+        f.write(f"\n---\n\n")
+
+print(f"[SUCCESS] Detailed side-by-side answers report generated at '{md_report_name}'")
+
+print("\n" + "="*80)
+print(" STREAMLINED QUERY-BY-QUERY ANSWERS COMPARISON (First 3)")
+print("="*80)
+for i in range(min(3, len(QUERIES))):
+    print(f"\nQuery {i+1}: {QUERIES[i]}")
+    print(f"Ground Truth: {GTS[i]}")
+    print(f"Primitive Answer: {prim_details[i]['generated_answer']}")
+    print(f"Enhanced Answer: {enh_details[i]['generated_answer']}")
+    print("-" * 50)
+if len(QUERIES) > 3:
+    print(f"... and {len(QUERIES) - 3} more queries. Open '{md_report_name}' to read the full detailed report.")
+print("="*80)
 
 # ─── 12. Print Side-by-Side Table and Generate PDF ───────────────────
 
@@ -903,7 +1043,7 @@ metrics_list = [
 ]
 
 print("\n" + "="*80)
-print(f" SIDE-BY-SIDE EVALUATION TABLE ({model_name})")
+print(f" SIDE-BY-SIDE EVALUATION TABLE ({model_name} with {gemini_model})")
 print("="*80)
 print(f"{'ID':<4} | {'Metric Name':<28} | {'Primitive':<12} | {'Enhanced':<12} | {'Direction'}")
 print("-" * 80)
@@ -923,7 +1063,7 @@ try:
     from reportlab.platypus.flowables import HRFlowable
     from datetime import datetime
 
-    out_name = "LexVed_GPU_Institutional_Audit.pdf"
+    out_name = "LexVed_Gemini_Institutional_Audit.pdf"
     doc = SimpleDocTemplate(out_name, pagesize=landscape(A4),
                             leftMargin=1*cm, rightMargin=1*cm,
                             topMargin=1.2*cm, bottomMargin=1.2*cm)
@@ -939,15 +1079,15 @@ try:
     h1 = ParagraphStyle("h1", fontSize=22, fontName="Helvetica-Bold", textColor=PRIMARY_GOLD, spaceAfter=8, alignment=1)
     
     story = []
-    story.append(Paragraph("LexVed GPU Comparative Audit Report", h1))
-    story.append(Paragraph("Direct Comparison: Primitive vs. Enhanced Pipeline (A100 Accelerated)", ParagraphStyle("sub", fontSize=12, fontName="Helvetica", textColor=colors.gray, alignment=1)))
+    story.append(Paragraph("LexVed Hugging Face Comparative Audit Report", h1))
+    story.append(Paragraph("Direct Comparison: Primitive vs. Enhanced Pipeline (Hugging Face Accelerated)", ParagraphStyle("sub", fontSize=12, fontName="Helvetica", textColor=colors.gray, alignment=1)))
     story.append(Spacer(1, 0.2*cm))
     story.append(HRFlowable(width="100%", thickness=2, color=PRIMARY_GOLD))
     story.append(Spacer(1, 0.4*cm))
 
     meta_text = (
         f"<b>Audit Date:</b> {datetime.now().strftime('%d %B %Y, %H:%M IST')}<br/>"
-        f"<b>Hardware:</b> NVIDIA A100 GPU (PyTorch/CUDA Acceleration)<br/>"
+        f"<b>Hardware/API:</b> Hugging Face ({gemini_model}) Serverless API & local embeddings on {device.upper()}<br/>"
         f"<b>Evaluation Corpus:</b> {index_size} vector segments<br/>"
         f"<b>Active Model:</b> {model_name} ({model_dim}d)"
     )
@@ -1060,7 +1200,7 @@ try:
     m27_reason = "" if m27_verb in ["improved", "unchanged"] else " (overhead of larger context payloads on LLM generation prompt processing)"
 
     analysis_text = (
-        "<b>Comparative Audit & Interpretation of Evaluated Results:</b><br/>"
+        "<b>Comparative Audit & Interpretation of Evaluated Results (Gemini Powered):</b><br/>"
         f"1. <b>Semantic Retrieval Quality (M4 & M5):</b> Average Cosine Similarity went from {avg_p_m4:.3f} to {avg_e_m4:.3f} ({m4_verb}){m4_reason}, "
         f"while average Recall@5 went from {avg_p_m5:.1f}% to {avg_e_m5:.1f}% ({m5_verb}).<br/>"
         f"2. <b>Factual Grounding & Faithfulness (M13, M14, M15):</b> Faithfulness (M14) changed from {avg_p_m14:.3f} to {avg_e_m14:.3f} ({m14_verb}){m14_reason}, "

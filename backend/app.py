@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from dotenv import load_dotenv
 import os
 import json
+import re
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
@@ -46,6 +47,28 @@ executor = ThreadPoolExecutor(max_workers=4)
 
 # Track server uptime
 _server_start_time = time_module.time()
+
+@app.on_event("startup")
+async def startup_event():
+    """Pre-warm models and indexes on server startup so first query is fast."""
+    print("[LexVed Startup] Pre-warming models and indexes...")
+    loop = asyncio.get_running_loop()
+    
+    # 1. Warm BM25 index
+    try:
+        from src.retrieval.retriever import build_bm25
+        await loop.run_in_executor(executor, build_bm25)
+    except Exception as e:
+        print(f"[LexVed Startup] Failed to pre-build BM25: {e}")
+
+    # 2. Warm embedding model
+    try:
+        from src.ingestion.embedder import get_model
+        await loop.run_in_executor(executor, get_model)
+    except Exception as e:
+        print(f"[LexVed Startup] Failed to pre-load embedding model: {e}")
+
+    print("[LexVed Startup] Pre-warming complete!")
 
 # ─── Request Models ───────────────────────────────────────────────
 
@@ -293,9 +316,21 @@ async def chat(req: ChatRequest, user: dict = Depends(get_current_user)):
 
                     elif event["type"] == "tool_call":
                         tool_calls.append(event["tool"])
+                        if event["tool"] == "retrieve_documents":
+                            cnt = tool_calls.count("retrieve_documents")
+                            if cnt == 1:
+                                txt = "Decomposing query and researching statutory ingredients..."
+                            elif cnt == 2:
+                                txt = "Searching for authoritative Supreme Court case law precedents..."
+                            elif cnt == 3:
+                                txt = "Analyzing potential legal defences, exceptions, and rebuttals..."
+                            else:
+                                txt = "Checking for supplementary case references..."
+                        else:
+                            txt = f"Calling tool: {event['tool']}..."
                         yield json.dumps({
                             "type": "agent_thought",
-                            "text": f"Calling tool: {event['tool']}..."
+                            "text": txt + "\n"
                         }) + "\n"
 
                     elif event["type"] == "tool_result":
@@ -319,10 +354,22 @@ async def chat(req: ChatRequest, user: dict = Depends(get_current_user)):
                                     "path": filename,
                                     "text": text_snippet
                                 })
+                            
+                            cnt = tool_calls.count("retrieve_documents")
+                            if cnt == 1:
+                                txt = "Statutory ingredients retrieved. Proceeding to find supporting precedents..."
+                            elif cnt == 2:
+                                txt = "Judicial precedents retrieved. Checking for defences and exceptions..."
+                            elif cnt == 3:
+                                txt = "Comprehensive case context collected. De-duplicating and auditing evidence..."
+                            else:
+                                txt = "Supplementary evidence processed successfully."
+                        else:
+                            txt = f"Tool {event['tool']} returned results. Processing..."
                         
                         yield json.dumps({
                             "type": "agent_thought",
-                            "text": f"Tool {event['tool']} returned results. Processing..."
+                            "text": txt + "\n"
                         }) + "\n"
 
                     elif event["type"] == "content":

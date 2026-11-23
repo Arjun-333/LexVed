@@ -48,7 +48,7 @@ if device == "cuda":
 import sys
 
 env_pinecone = os.getenv("PINECONE_API_KEY", "").strip()
-env_groq = os.getenv("GROQ_API_KEY", "").strip()
+env_hf = os.getenv("HF_TOKEN", os.getenv("HUGGINGFACEHUB_API_TOKEN", "")).strip()
 
 # Check CLI flags
 cli_non_interactive = "--non-interactive" in sys.argv
@@ -67,7 +67,7 @@ except ImportError:
     pass
 
 PINECONE_API_KEY = env_pinecone
-GROQ_API_KEY = env_groq
+HF_TOKEN = env_hf
 
 if is_interactive:
     # Prompt for Pinecone key
@@ -82,21 +82,22 @@ if is_interactive:
     except (EOFError, OSError):
         print("[*] Could not read from input stream. Using environment credentials.")
 
-    # Prompt for Groq key
-    if env_groq:
-        groq_prompt = "Enter your Groq API Key [Press ENTER to use key from .env]: "
+    # Prompt for Hugging Face Token
+    if env_hf:
+        hf_prompt = "Enter your Hugging Face Token [Press ENTER to use token from .env]: "
     else:
-        groq_prompt = "Enter your Groq API Key (or press ENTER to use local Qwen judge): "
+        hf_prompt = "Enter your Hugging Face Token (or press ENTER to use local Qwen judge): "
     try:
-        user_groq = input(groq_prompt).strip()
-        if user_groq:
-            GROQ_API_KEY = user_groq
+        user_hf = input(hf_prompt).strip()
+        if user_hf:
+            HF_TOKEN = user_hf
     except (EOFError, OSError):
         pass
 else:
     print("[*] Non-interactive environment detected or requested. Using environment credentials.")
 
-GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+HF_URL = "https://router.huggingface.co/v1/chat/completions"
+HF_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
 
 # ─── 2. Chunk Cache Loading ──────────────────────────────────────────
 
@@ -561,8 +562,13 @@ Answer:"""
                     gen_time = t_end - (first_token_time or t_start)
                     if gen_time > 0:
                         throughput = ans_tokens / gen_time
+                if not answer.strip():
+                    print(f"[Ollama WARNING] Attempt {attempt+1}/3 - HTTP 200 returned but answer is EMPTY.")
+                    print("Query:", query)
+                    print("Context Length:", len(context))
                 return answer, prefill_latency, ttft, throughput
             else:
+                print(f"[Ollama ERROR] Attempt {attempt+1} - Status Code: {r.status_code}")
                 time.sleep(2)
         except Exception as e:
             print(f"[LexVed] Connection attempt {attempt+1} failed: {e}")
@@ -607,17 +613,16 @@ Return ONLY valid JSON:
   "jurisdictional_comp": 90
 }}"""
 
-    if GROQ_API_KEY:
-        headers = {"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}
+    if HF_TOKEN:
+        headers = {"Authorization": f"Bearer {HF_TOKEN}", "Content-Type": "application/json"}
         payload = {
-            "model": "llama-3.1-8b-instant",
+            "model": HF_MODEL,
             "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.1,
-            "response_format": {"type": "json_object"}
+            "temperature": 0.1
         }
         for attempt in range(5):
             try:
-                r = requests.post(GROQ_URL, headers=headers, json=payload, timeout=60)
+                r = requests.post(HF_URL, headers=headers, json=payload, timeout=60)
                 if r.status_code == 200:
                     raw = r.json()["choices"][0]["message"]["content"]
                     m = re.search(r'\{.*\}', raw, re.DOTALL)
@@ -683,6 +688,7 @@ def evaluate_pipeline(pipeline_type):
     prefill_latencies = []
     ttft_latencies = []
     throughput_rates = []
+    judges = []
 
     for i, q in enumerate(tqdm(QUERIES, desc=f"Evaluating {pipeline_type.upper()}")):
         t_start = time.time()
@@ -712,6 +718,11 @@ def evaluate_pipeline(pipeline_type):
         ans, prefill_lat, ttft, throughput = generate_llm_answer(q, context_str)
         gt_time = time.time() - t1
         
+        if not ans.strip():
+            print(f"\n[WARNING] Empty answer generated for Query {i+1}")
+            print("Query:", q)
+            print("Retrieved Context Length:", len(context_str))
+            
         preds.append(ans)
         ret_texts_all.append(ret)
         all_ret_texts_all.append(all_ret_texts)
@@ -840,6 +851,7 @@ def evaluate_pipeline(pipeline_type):
         gt_coverage = len(gt_tokens & ctx_tokens) / max(1, len(gt_tokens))
 
         judge = unified_judge(QUERIES[i], contexts_joined[i], preds[i], GTS[i])
+        judges.append(judge)
 
         statements = judge.get("statements", ["The model answer is factually consistent."])
         supported = judge.get("supported", [True])
@@ -890,7 +902,18 @@ def evaluate_pipeline(pipeline_type):
     summary = df.mean().to_dict()
     summary["M1"] = emb_latency
     summary["M2"] = index_size
-    return summary
+
+    details = []
+    for i in range(len(preds)):
+        details.append({
+            "query": QUERIES[i],
+            "ground_truth": GTS[i],
+            "retrieved_context": ret_texts_all[i],
+            "generated_answer": preds[i],
+            "metrics": df_list[i],
+            "judge_evaluation": judges[i] if i < len(judges) else {}
+        })
+    return summary, details
 
 # ─── 11. Run Both Pipelines ──────────────────────────────────────────
 
@@ -898,15 +921,17 @@ print("\n" + "="*80)
 print(" STARTING SIDE-BY-SIDE QWEN 2.5 7B PIPELINE BENCHMARK")
 print("="*80)
 
-prim_results = evaluate_pipeline("primitive")
-enh_results = evaluate_pipeline("enhanced")
+prim_results, prim_details = evaluate_pipeline("primitive")
+enh_results, enh_details = evaluate_pipeline("enhanced")
 
 # Combine results
 final_results = {
     "model": model_name,
     "llm": "qwen2.5:7b",
     "primitive": prim_results,
-    "enhanced": enh_results
+    "enhanced": enh_results,
+    "primitive_details": prim_details,
+    "enhanced_details": enh_details
 }
 
 # Save results
@@ -914,6 +939,85 @@ with open("qwen_comparative_results.json", "w") as f:
     json.dump(final_results, f, indent=4)
 
 print("\n[SUCCESS] Saved comparative results to 'qwen_comparative_results.json'")
+
+# Generate detailed side-by-side Markdown report
+md_report_name = "qwen_benchmark_detailed_report.md"
+with open(md_report_name, "w") as f:
+    f.write(f"# LexVed Qwen 2.5 7b Comparative RAG Pipeline Audit: Detailed Query-by-Query Comparison\n\n")
+    f.write(f"This report contains a side-by-side comparison of the **Primitive** and **Enhanced** RAG pipelines across the 10 evaluation queries.\n\n")
+    f.write(f"- **Embedding Model:** {model_name}\n")
+    f.write(f"- **Evaluation Date:** {time.strftime('%Y-%m-%d %H:%M:%S')}\n\n")
+    f.write(f"---\n\n")
+    
+    for i in range(len(QUERIES)):
+        f.write(f"## Query {i+1}: {QUERIES[i]}\n\n")
+        f.write(f"### Ground Truth Answer\n")
+        f.write(f"> {GTS[i]}\n\n")
+        
+        f.write(f"### Side-by-Side Generated Answers\n\n")
+        f.write(f"| Pipeline | Generated Answer | Key Metrics |\n")
+        f.write(f"| --- | --- | --- |\n")
+        
+        prim_ans = prim_details[i]["generated_answer"].replace('\n', '<br/>')
+        enh_ans = enh_details[i]["generated_answer"].replace('\n', '<br/>')
+        
+        prim_metrics = prim_details[i]["metrics"]
+        enh_metrics = enh_details[i]["metrics"]
+        
+        p_cit = f"{prim_metrics['M20']:.1f}%" if prim_metrics['M20'] is not None else "N/A"
+        e_cit = f"{enh_metrics['M20']:.1f}%" if enh_metrics['M20'] is not None else "N/A"
+        
+        prim_stats = f"**Faithfulness:** {prim_metrics['M14'] * 100:.1f}%<br/>**Citation Acc:** {p_cit}<br/>**E2E Latency:** {prim_metrics['M16']:.2f}s"
+        enh_stats = f"**Faithfulness:** {enh_metrics['M14'] * 100:.1f}%<br/>**Citation Acc:** {e_cit}<br/>**E2E Latency:** {enh_metrics['M16']:.2f}s"
+        
+        f.write(f"| **Primitive** | {prim_ans} | {prim_stats} |\n")
+        f.write(f"| **Enhanced** | {enh_ans} | {enh_stats} |\n\n")
+        
+        f.write(f"### Retrieved Context Comparison\n\n")
+        f.write(f"#### Primitive Retrieved Chunks (Top 3)\n")
+        for rank, chunk in enumerate(prim_details[i]["retrieved_context"][:3]):
+            f.write(f"{rank+1}. *{chunk.strip()}*\n")
+        f.write(f"\n#### Enhanced Retrieved Chunks (Top 3)\n")
+        for rank, chunk in enumerate(enh_details[i]["retrieved_context"][:3]):
+            f.write(f"{rank+1}. *{chunk.strip()}*\n")
+        
+        f.write(f"\n#### LLM Judge Audit Verification\n\n")
+        f.write(f"**Primitive Pipeline Statements Check:**\n")
+        p_judge = prim_details[i]["judge_evaluation"]
+        p_stmts = p_judge.get("statements", [])
+        p_supp = p_judge.get("supported", [])
+        if not p_stmts:
+            f.write(f"- *No statements evaluated.*\n")
+        for idx, stmt in enumerate(p_stmts):
+            status = "✅ Supported" if (idx < len(p_supp) and p_supp[idx]) else "❌ Not Supported"
+            f.write(f"- \"{stmt}\" ({status})\n")
+            
+        f.write(f"\n**Enhanced Pipeline Statements Check:**\n")
+        e_judge = enh_details[i]["judge_evaluation"]
+        e_stmts = e_judge.get("statements", [])
+        e_supp = e_judge.get("supported", [])
+        if not e_stmts:
+            f.write(f"- *No statements evaluated.*\n")
+        for idx, stmt in enumerate(e_stmts):
+            status = "✅ Supported" if (idx < len(e_supp) and e_supp[idx]) else "❌ Not Supported"
+            f.write(f"- \"{stmt}\" ({status})\n")
+        
+        f.write(f"\n---\n\n")
+
+print(f"[SUCCESS] Detailed side-by-side answers report generated at '{md_report_name}'")
+
+print("\n" + "="*80)
+print(" STREAMLINED QUERY-BY-QUERY ANSWERS COMPARISON (First 3)")
+print("="*80)
+for i in range(min(3, len(QUERIES))):
+    print(f"\nQuery {i+1}: {QUERIES[i]}")
+    print(f"Ground Truth: {GTS[i]}")
+    print(f"Primitive Answer: {prim_details[i]['generated_answer']}")
+    print(f"Enhanced Answer: {enh_details[i]['generated_answer']}")
+    print("-" * 50)
+if len(QUERIES) > 3:
+    print(f"... and {len(QUERIES) - 3} more queries. Open '{md_report_name}' to read the full detailed report.")
+print("="*80)
 
 # ─── 12. Print Side-by-Side Table and Generate PDF ───────────────────
 

@@ -1,4 +1,4 @@
-# LexVed: Advanced Legal Intelligence Platform
+# LexVed: Multi-Model RAG Framework for Legal Information Retrieval
 
 A production-grade Retrieval-Augmented Generation (RAG) system engineered for institutional legal document analysis. LexVed features a multi-agent cognitive architecture, dynamic model routing, a dual-database hybrid retrieval pipeline, and an integrated 27-KPI automated benchmark suite.
 

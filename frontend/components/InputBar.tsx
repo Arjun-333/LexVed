@@ -136,20 +136,11 @@ const InputBar = forwardRef<{ focus: () => void }, InputBarProps>(
 
               {/* Right Action Group */}
               <div className="flex items-center gap-2">
-                {/* Speech Waveform Button */}
+                {/* Voice / Mic Button */}
                 <button
                   type="button"
                   className="w-8 h-8 rounded-full hover:bg-white/5 flex items-center justify-center text-[#555555] hover:text-white transition-colors"
                   title="Voice Input"
-                >
-                  <span className="material-icons-round text-[18px]">graphic_eq</span>
-                </button>
-
-                {/* Mic Button */}
-                <button
-                  type="button"
-                  className="w-8 h-8 rounded-full hover:bg-white/5 flex items-center justify-center text-[#555555] hover:text-white transition-colors"
-                  title="Microphone"
                 >
                   <span className="material-icons-round text-[18px]">mic</span>
                 </button>

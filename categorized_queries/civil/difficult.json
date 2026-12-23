@@ -1,0 +1,54 @@
+[
+  {
+    "id": "civil_diff_1",
+    "topic": "Compassionate Appointment vs. Monetary Benefits & Reassignment",
+    "query": "Across Supreme Court rulings on compassionate appointment, how do courts balance employer-provided monetary/welfare schemes, vacancy availability, and an employee's inability to clear in-service tests?",
+    "ground_truth": "Synthesizing the three judgments: (1) In Balbir Kaur (2000), the Supreme Court held that a Family Benefit Scheme providing monthly deposits cannot replace compassionate appointment, directing SAIL to consider compassionate appointment applications. (2) In A.P.S.R.T.C. v. Sarvarunnisa Begum (2008), however, the Court clarified that additional monetary benefits paid to a widow to tide over financial constraints mean she cannot claim compassionate appointment as a matter of right, especially where no vacancy is shown. (3) In Brijesh Vipin Chandra Shah (2013), where a compassionate appointee to a Class III post failed the in-service examination, the Court held that he should not be deprived of service altogether and directed appointment to a Class IV post with seniority from initial appointment (without back-wages).",
+    "source_pdfs": [
+      "backend/data/PDF/CIVIL/2000/Balbir_Kaur_Anr_vs_Steel_Authority_Of_India_Ltd_Ors_on_5_May_2000_1.pdf",
+      "backend/data/PDF/CIVIL/2008/A_P_S_R_T_C_Musheerabad_Ors_vs_Sarvarunnisa_Begum_on_27_February_2008_1.pdf",
+      "backend/data/PDF/CIVIL/2013/Brijesh_Vipin_Chandra_Shah_vs_State_Of_Gujarat_Ors_on_18_January_2013_1.pdf"
+    ]
+  },
+  {
+    "id": "civil_diff_2",
+    "topic": "Scope and Exceptions of Res Judicata",
+    "query": "Summarizing across multiple Supreme Court decisions, when does an earlier decree operate as res judicata (including in injunction suits or different stages of the same proceeding), and when is it defeated by collusion?",
+    "ground_truth": "Across the three judgments: (1) In Gram Panchayat of Village Naulakha (2000), the Supreme Court held that a collusive earlier decree cannot operate as res judicata, and statutory authorities under Section 7 of the 1911 Act can examine collusion without requiring a separate suit to set aside the decree. (2) In Bhanu Kumar Jain (2004), the Court reiterated that res judicata applies not only to separate subsequent proceedings but also to subsequent stages of the same proceeding once an order becomes final. (3) In Aanaimuthu Thevar (2005), the Court held that even in an earlier suit for injunction before a court of limited pecuniary jurisdiction, if title was directly and substantially in issue for granting the injunction, the decree operates as res judicata in a subsequent title suit.",
+    "source_pdfs": [
+      "backend/data/PDF/CIVIL/2000/Gram_Panchayat_Of_Village_Naulakha_vs_Ujagar_Singh_And_Ors_on_27_September_2000_1.pdf",
+      "backend/data/PDF/CIVIL/2004/Bhanu_Kumar_Jain_vs_Archana_Kumar_Anr_on_17_December_2004_1.pdf",
+      "backend/data/PDF/CIVIL/2005/Aanaimuthu_Thevar_Dead_By_Lrs_vs_Alagammal_Ors_on_12_July_2005_1.pdf"
+    ]
+  },
+  {
+    "id": "civil_diff_3",
+    "topic": "Judicial Interference with Arbitral Awards",
+    "query": "How have the Supreme Court's decisions addressed appellate interference with arbitral awards and the restoration/upholding of arbitral sums and interest?",
+    "ground_truth": "Across both arbitration appeals: (1) In Hindustan Zinc Ltd. v. Friends Coal Carbonisation (2006), the Supreme Court set aside the High Court's interference and restored the trial court's judgment, ordering refund of Rs. 30,36,149.46 with 18% interest p.a. (or 12% if paid within 60 days). (2) In AC Chokshi Share Broker Pvt. Ltd. v. Jatin Pratap Desai (2025), the Supreme Court similarly set aside the High Court's appellate order in Arbitration Petition 309/2004 and upheld the arbitral award dated 26.02.2004 in its entirety, holding respondent no. 1 jointly and severally liable for Rs. 1,18,48,069/- with 9% interest p.a.",
+    "source_pdfs": [
+      "backend/data/PDF/CIVIL/2006/Hindustan_Zinc_Ltd_vs_Friends_Coal_Carbonisation_on_4_April_2006_1.pdf",
+      "backend/data/PDF/CIVIL/2025/Ac_Chokshi_Share_Broker_Private_Limited_vs_Jatin_Pratap_Desai_on_10_February_2025_1.pdf"
+    ]
+  },
+  {
+    "id": "civil_diff_4",
+    "topic": "Limits of High Court Writ Jurisdiction under Article 226",
+    "query": "What limits has the Supreme Court placed on High Courts exercising writ jurisdiction under Article 226 regarding policy/tariff decisions and disciplinary dismissals?",
+    "ground_truth": "Synthesizing both Article 226 rulings: (1) In Association of Industrial Electricity Users v. State of A.P. (2002), the Supreme Court held that a High Court under Article 226 does not sit as an appellate authority over tariff fixation and cross-subsidy policy decisions, interfering only if proper procedure was not followed or the decision is ex facie arbitrary, illegal, or contrary to the Act. (2) In Govt. of A.P. v. Mohd. Narsullah Khan (2006), the Supreme Court quashed the High Court's writ order interfering with a disciplinary dismissal that had been correctly awarded, holding the High Court committed a patent error of law (though salary already paid for period worked post-reinstatement was left undisturbed without back-wages).",
+    "source_pdfs": [
+      "backend/data/PDF/CIVIL/2002/Association_Of_Industrial_Electricity_vs_State_Of_A_P_And_Ors_on_6_March_2002_1.pdf",
+      "backend/data/PDF/CIVIL/2006/Govt_Of_A_P_Ors_vs_Mohd_Narsullah_Khan_on_31_January_2006_1.pdf"
+    ]
+  },
+  {
+    "id": "civil_diff_5",
+    "topic": "Suits for Specific Performance: Nature of Suit and Abatement of Appeal",
+    "query": "Across Supreme Court rulings on specific performance of land sale contracts, how is a suit simpliciter for specific performance characterized, and what is the effect of legal heirs failing to prosecute a Second Appeal against a specific performance decree?",
+    "ground_truth": "Synthesizing both judgments: (1) In Adcon Electronics Pvt. Ltd. v. Daulat (2001), the Supreme Court held that a suit simpliciter for specific performance of a contract for sale of land is a suit for enforcement of contract terms rather than a \"suit for land,\" as title to the land is not the subject-matter of the suit. (2) In Amba Bai v. Gopal (2001), where a First Appellate Court decreed specific performance and the defendant's legal heirs failed to get impleaded and prosecute the Second Appeal, the decree became final under Order 22 Rule 9 CPC and the Executing Court could proceed with execution.",
+    "source_pdfs": [
+      "backend/data/PDF/CIVIL/2001/Adcon_Electronics_Pvt_Ltd_vs_Daulat_And_Anr_on_12_September_2001_1.pdf",
+      "backend/data/PDF/CIVIL/2001/Amba_Bai_And_Others_vs_Gopal_And_Others_on_8_May_2001_1.pdf"
+    ]
+  }
+]

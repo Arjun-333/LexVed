@@ -49,13 +49,6 @@ export default function Sidebar({ onNewBrief, activeSection = "Criminal Cases", 
   const displayName = user?.displayName || user?.username || "Counsel";
   const userInitial = displayName.charAt(0).toUpperCase();
 
-  const portfolioItems = [
-    { id: "Onboarding", label: "LexVed Onboarding getting started", icon: "folder", indent: true, onClick: onNewBrief },
-    { id: "Briefs", label: "Briefs", icon: "folder", indent: true, onClick: onNewBrief },
-    { id: "Criminal Cases", label: "Criminal Cases", icon: "folder", indent: true, active: true, onClick: () => onSectionChange?.("Criminal Cases") },
-    { id: "Civil Litigation", label: "Civil Litigation", icon: "folder", indent: true, onClick: () => onSectionChange?.("Civil Litigation") },
-  ];
-
   return (
     <nav
       className="w-[240px] shrink-0 flex flex-col h-full overflow-hidden z-50"
@@ -88,74 +81,50 @@ export default function Sidebar({ onNewBrief, activeSection = "Criminal Cases", 
         </span>
       </div>
 
-      {/* Inbox */}
-      <div className="px-3 mt-1 mb-3 shrink-0">
-        <TreeItem
-          icon="inbox"
-          label="Inbox"
-          hovered={hoveredItem === "inbox"}
-          onHover={() => setHoveredItem("inbox")}
-          onLeave={() => setHoveredItem(null)}
+      {/* New Research Brief Action Button */}
+      <div className="px-3 mt-2 mb-4 shrink-0">
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
           onClick={onNewBrief}
-        />
+          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all shadow-sm"
+          style={{
+            background: "linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05))",
+            color: "#D4AF37",
+            border: "1px solid rgba(212,175,55,0.3)",
+          }}
+        >
+          <span className="material-icons-round text-sm">add</span>
+          <span>New Research Brief</span>
+        </motion.button>
       </div>
 
-      {/* Legal Portfolios Section */}
+      {/* Main Navigation */}
       <div className="px-3 flex-1 overflow-y-auto overflow-x-hidden">
         <p
           className="text-[0.63rem] font-semibold uppercase tracking-[0.1em] px-3 mb-2 mt-1"
           style={{ color: "#555555", letterSpacing: "0.08em" }}
         >
-          Legal Portfolios
+          Workspace
         </p>
 
         <div className="flex flex-col gap-0.5">
-          {portfolioItems.map((item) => (
-            <TreeItem
-              key={item.id}
-              icon={item.icon}
-              label={item.label}
-              active={activeSection === item.id}
-              hovered={hoveredItem === item.id}
-              onHover={() => setHoveredItem(item.id)}
-              onLeave={() => setHoveredItem(null)}
-              onClick={item.onClick}
-              indent={item.indent}
-            />
-          ))}
-
-          {/* Divider */}
-          <div className="my-2" style={{ borderTop: "1px solid #1f1f1f" }} />
-
           <TreeItem
-            icon="list_alt"
-            label="Case Files"
+            icon="folder"
+            label="Case Files & Documents"
             hovered={hoveredItem === "casefiles"}
             onHover={() => setHoveredItem("casefiles")}
             onLeave={() => setHoveredItem(null)}
             onClick={() => setShowFiles(true)}
-            iconStyle="format_list_bulleted"
           />
 
           <TreeItem
-            icon="tag"
-            label="Browse all Portfolios"
-            hovered={hoveredItem === "browse"}
-            onHover={() => setHoveredItem("browse")}
+            icon="history"
+            label="Research History"
+            hovered={hoveredItem === "history"}
+            onHover={() => setHoveredItem("history")}
             onLeave={() => setHoveredItem(null)}
             onClick={() => setShowHistory(true)}
-            iconStyle="apps"
-          />
-
-          <TreeItem
-            icon="add"
-            label="Create new portfolio"
-            hovered={hoveredItem === "create"}
-            onHover={() => setHoveredItem("create")}
-            onLeave={() => setHoveredItem(null)}
-            onClick={onNewBrief}
-            iconStyle="add"
-            muted
           />
         </div>
 

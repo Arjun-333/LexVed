@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "case_name": "State of Punjab v. Gurdial Singh & Anr",
+    "facts": "On the night of 14th June 2020, accused Gurdial Singh and Baldev Singh, armed with an axe and a lathi respectively, lay in wait for the deceased, Charan Singh, outside his house. As soon as Charan Singh emerged, Gurdial Singh shouted that Charan Singh should not be spared and struck a blow with the axe on the neck of Charan Singh. Simultaneously, Baldev Singh struck Charan Singh twice with his lathi on the back and shoulders. Charan Singh collapsed to the ground bleeding profusely and succumbed to his injuries on the spot. The medical officer PW-3 conducted the post-mortem examination and confirmed that the injury on the neck caused by the sharp-edged weapon (axe) was sufficient in the ordinary course of nature to cause death. The prosecution established that both accused shared the common intention to eliminate Charan Singh due to a long-standing property dispute.",
+    "gold_sections": ["Section 302", "Section 34"],
+    "gold_reasoning": "The accused Gurdial Singh and Baldev Singh conjointly attacked the deceased Charan Singh. Gurdial Singh inflicted a fatal blow on the neck of the deceased using an axe, which is a deadly sharp-edged weapon, causing death on the spot. Baldev Singh actively participated by striking the deceased with a lathi. Since the attack was pre-planned and executed in furtherance of their shared design to eliminate the deceased, both accused are liable for the offence of murder under Section 302 read with Section 34 of the Indian Penal Code."
+  },
+  {
+    "id": 2,
+    "case_name": "Smt. Shanti Devi v. State of Haryana",
+    "facts": "The deceased, Sunita, was married to the accused Rajesh in November 2018. Within two years of marriage, Rajesh and his mother Shanti Devi constantly harassed Sunita for not bringing sufficient dowry, specifically demanding a motorcycle and Rs. 50,000 cash. On 10th March 2021, Sunita was found dead in the kitchen of her matrimonial home with 90% burn injuries. The neighbors deposed that soon before her death, loud arguments were heard regarding the dowry demand, and Sunita was seen crying. The medical report indicated that the death occurred under abnormal circumstances otherwise than under normal circumstances. There was no evidence of accidental fire, and the prosecution proved she was subjected to persistent cruelty in connection with dowry shortly before her demise.",
+    "gold_sections": ["Section 304B", "Section 498A"],
+    "gold_reasoning": "The deceased died of burn injuries under abnormal circumstances within seven years of her marriage. The evidence establishes that soon before her death, she was subjected to continuous harassment and cruelty by her husband Rajesh and mother-in-law Shanti Devi in connection with demands for dowry. Thus, the requirements of dowry death under Section 304B and cruelty by husband or relatives under Section 498A of the Indian Penal Code are fully established."
+  },
+  {
+    "id": 3,
+    "case_name": "Vikram v. State of Rajasthan",
+    "facts": "On 5th January 2022, Vikram and his associate kidnapped a ten-year-old boy, Amit, from outside his school. They kept Amit confined in an abandoned warehouse on the outskirts of the city. The following day, Vikram made a phone call to Amit's father demanding a ransom of Rs. 10 lakhs for the safe release of the boy. Vikram threatened that if the ransom was not paid within 24 hours, or if the police were informed, he would cut Amit's throat. The police traced the call location, raided the warehouse, rescued Amit, and apprehended Vikram on the spot. The child Amit testified that he was kept tied to a chair and threatened with a knife.",
+    "gold_sections": ["Section 364A"],
+    "gold_reasoning": "The accused Vikram kidnapped a minor child, Amit, and kept him in secret confinement. Vikram then made a demand for ransom of Rs. 10 lakhs from the child's father, coupled with a direct threat to cause death or hurt if the ransom was not paid. These facts satisfy all the essential ingredients of kidnapping for ransom under Section 364A of the Indian Penal Code."
+  },
+  {
+    "id": 4,
+    "case_name": "Central Bureau of Investigation v. K. R. Prasad",
+    "facts": "During the year 2019, the accused K.R. Prasad, who was working as a Senior Manager at a nationalized bank, entered into a conspiracy with two private businessmen, Ramesh and Suresh. In pursuance of this conspiracy, Ramesh and Suresh submitted forged invoice documents and non-existent collateral papers to apply for a cash credit facility of Rs. 5 crores. K.R. Prasad, knowing the documents to be forged, dishonestly sanctioned and released the loan amount without verifying the credentials or physical assets. The fund was subsequently siphoned off by the businessmen, causing a wrongful loss of Rs. 5 crores to the bank and corresponding wrongful gain to the accused.",
+    "gold_sections": ["Section 420", "Section 120B"],
+    "gold_reasoning": "The bank manager K.R. Prasad and the businessmen Ramesh and Suresh entered into a criminal conspiracy to cheat the bank. By submitting forged documents and obtaining sanction for a credit facility, the businessmen fraudulently and dishonestly induced the bank to deliver Rs. 5 crores. K.R. Prasad facilitated this cheat in violation of trust. This establishes the offences of cheating under Section 420 and criminal conspiracy under Section 120B of the Indian Penal Code."
+  },
+  {
+    "id": 5,
+    "case_name": "State of Uttar Pradesh v. Ram Lakhan & Ors",
+    "facts": "On the night of 20th August 2021, a group of six armed men, including the accused Ram Lakhan, broke into the residential house of the complainant, Shyam Lal. The men were armed with pistols and iron rods. They tied up Shyam Lal and his family members and began looting cash, gold ornaments, and other valuable property. When Shyam Lal's brother, Mohan, attempted to resist the robbery, Ram Lakhan fired a shot from his country-made pistol, hitting Mohan in the chest and causing his instant death. The gang then fled the spot with the looted items. The police subsequently recovered the stolen ornaments and the murder weapon at the instance of the accused.",
+    "gold_sections": ["Section 396"],
+    "gold_reasoning": "A group of six persons conjointly committed armed housebreaker robbery (dacoity) at Shyam Lal's residence. During the commission of the dacoity, one of the members, Ram Lakhan, shot and killed Mohan. Under the principle of joint liability for dacoity with murder, every member of the gang is liable for the death of the victim. Therefore, the accused is guilty of dacoity with murder under Section 396 of the Indian Penal Code."
+  }
+]

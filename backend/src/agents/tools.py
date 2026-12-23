@@ -81,6 +81,7 @@ def retrieve_documents(query: str) -> str:
         return "No relevant documents found in the legal knowledge base."
 
     # Format results with source attribution (no hardcoding)
+    from src.utils.page_resolver import resolve_chunk_page
     formatted = []
     for i, doc in enumerate(docs, 1):
         payload = doc.payload
@@ -88,11 +89,12 @@ def retrieve_documents(query: str) -> str:
         # Apply Query-Aware Context Compression
         compressed_text_content = compress_text(query, text)
         source = payload.get("source", "Unknown")
-        page = payload.get("page", "?")
+        stored_page = payload.get("page", 1)
+        real_page = resolve_chunk_page(source, text, stored_page)
         # Extract just the filename from the full path
         source_name = source.split("/")[-1] if "/" in source else source
         formatted.append(
-            f"[Source {i}: {source_name}, Page {page}]\n{compressed_text_content}"
+            f"[Source {i}: {source_name}, Page {real_page}]\n{compressed_text_content}"
         )
 
     result = "\n\n---\n\n".join(formatted)

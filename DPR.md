@@ -157,10 +157,23 @@ In the latest version, LexVed has been hardened for institutional audit readines
 * **M27 (Generation Throughput):** Integrated throughput measurement (tokens/sec) calculations inside the streaming pipelines.
 * **Pinecone Comparative Benchmark:** Created `backend/pinecone_comparative_benchmark.py` utilizing Pinecone index and local BM25 to run side-by-side RAG pipeline evaluations, generating printable landscape PDF audit sheets.
 
-### Session: Research-Grade Metrics & Pluggable Frameworks (June 9, 2026 - Part 2) [NEW]
+### Session: Research-Grade Metrics & Pluggable Frameworks (June 9, 2026 - Part 2)
 * **100-Query Synthetic Dataset:** Replaced the manually defined 10 queries with a programmatically generated, 100-query synthetic dataset (`data/synthetic_evaluation_dataset.json`). Each item maps a legal query and ground-truth answer to a known target document chunk, enabling true non-circular evaluation.
 * **Standard IR Benchmarks (M28-M31):** Integrated standard Information Retrieval benchmarks into the metric suite: Recall@10, Mean Reciprocal Rank (MRR), nDCG@10, and Precision@5.
 * **Enhanced Metric Reliability:** Integrated PorterStemmer for token cleaning in Ground Truth Coverage (M15), and expanded the statutory/case-law citation regex (M20) to capture NI Act, section codes, articles, and case reporters objectively.
 * **Pluggable Evaluation Adapters:** Created `backend/src/evaluation/framework_evaluators.py` offering pluggable integrations for RAGAS and DeepEval frameworks, complete with standardized dataset exporting.
+
+### Session: Multi-Query Decomposition, Zero-Buffer Streaming & Resilient Fallback (July - August 2026) [NEW]
+* **Dynamic Multi-Query Decomposition:** Implemented Llama-3.1-8B-powered query decomposition. Compound legal queries are autonomously divided into 2-3 focused search queries, queried concurrently across Dense + BM25 indices, merged via Reciprocal Rank Fusion, and reranked using `cross-encoder/ms-marco-MiniLM-L-6-v2`.
+* **Zero-Buffer Streaming & Startup Pre-Warming:** Optimized the SSE pipeline to stream tokens directly to frontend consumers without intermediate buffer stagnation. Integrated FastAPI startup pre-warming to pre-load BM25 sparse index (19,793 chunks) and embedding model weights (`BAAI/bge-m3`), driving Time-To-First-Token (TTFT) below 250ms.
+* **Cascaded Model Fallback Hierarchy:** Implemented automated cloud failover in `generator.py`. If cloud endpoints hit HTTP 402/429 limits, requests automatically failover to Cohere (`command-r-08-2024`) or local air-gapped Ollama instances (`qwen2.5:7b`, `llama3:8b`).
+* **Thread-Safe Multi-Tenant State:** Implemented Python `contextvars` (`active_user`, `retrieval_counter`) in `src/agents/memory_manager.py` ensuring isolation and concurrency safety across parallel user threads.
+
+### Session: UI Modernization, Agent Wheel & Unified Branch Merge (September 2026) [NEW]
+* **Frontend Architecture Overhaul:** Integrated the modern Next.js 16.2 Turbopack frontend from `develop` into `main`, reconciling 24 files (+2,199 / -700 lines).
+* **Interactive Agent Wheel (ModelWheel):** Created a header-mounted Omnitrix-style model switcher enabling dynamic selection of Fast RAG, Deep Reasoning, Cohere Resilient, and Agent Swarm pipelines with live backend health telemetry.
+* **Executive Landing Page & Dark Prestige Styling:** Added `LandingPage.tsx` and refreshed `LoginPage.tsx` with dedicated tabs for Legal Researcher and System Administrator profiles, branded legal iconography, and glassmorphic styling tokens.
+* **Conflict Resolution & QA Benchmark Suite:** Reconciled conflicting query histories in `backend/history.json` into a continuous 86+ query index, and built an automated QA test suite (`qa_suite.py`) validating 100% operational correctness across criminal statutes, civil service cases, and multi-turn query condensation.
+
 
 

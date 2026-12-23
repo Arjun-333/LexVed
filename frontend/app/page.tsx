@@ -11,6 +11,7 @@ import WelcomeHero from "../components/WelcomeHero";
 import ChatHistory, { Message } from "../components/ChatHistory";
 import InputBar from "../components/InputBar";
 import ModelWheel from "../components/ModelWheel";
+import PdfPreviewDrawer from "../components/PdfPreviewDrawer";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000";
 
@@ -89,11 +90,14 @@ function Dashboard() {
 
   // (hasStarted, bottomRef, inputRef declared above)
 
+  // Auto-scroll only on initial load or when a new user message is submitted
   useEffect(() => {
-    setTimeout(() => {
-      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 50);
-  }, [messages, isTyping]);
+    if (messages.length > 0 && messages[messages.length - 1].isUser) {
+      setTimeout(() => {
+        bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+      }, 50);
+    }
+  }, [messages.length]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -155,47 +159,80 @@ function Dashboard() {
       ]);
 
       let fullText = "";
+      let buffer = "";
+      const streamStart = performance.now();
+      let receivedGenerationTime = false;
+
+      const handleStreamLine = (line: string) => {
+        if (!line.trim()) return;
+        try {
+          const data = JSON.parse(line);
+
+          if (data.type === "metadata") {
+            setMessages((prev) => prev.map(m => m.id === botMsgId ? {
+              ...m,
+              metadata: {
+                 retrieval_time: data.retrieval_time,
+                 category: data.category,
+                 subcategory: data.subcategory
+              },
+              sources: data.sources || []
+            } : m));
+          } else if (data.type === "agent_thought") {
+            const thoughtText = data.text || "";
+            if (
+              !thoughtText.includes("Determining query complexity") &&
+              !thoughtText.includes("Query routed to:") &&
+              !thoughtText.includes("Analyzing context and generating legal synthesis")
+            ) {
+              setMessages((prev) => prev.map(m => m.id === botMsgId ? {
+                ...m,
+                agentThoughts: (m.agentThoughts || "") + thoughtText
+              } : m));
+            }
+          } else if (data.type === "content") {
+            fullText += data.text;
+            setMessages((prev) => prev.map(m => m.id === botMsgId ? { ...m, text: fullText } : m));
+            setIsTyping(false);
+          } else if (data.type === "done") {
+            receivedGenerationTime = true;
+            const genTime = typeof data.generation_time === "number" && data.generation_time > 0
+              ? data.generation_time
+              : (performance.now() - streamStart) / 1000;
+            setMessages((prev) => prev.map(m => m.id === botMsgId ? {
+              ...m,
+              metadata: { ...m.metadata, generation_time: genTime }
+            } : m));
+          }
+        } catch (e) {
+          console.error("Error parsing stream chunk", e);
+        }
+      };
 
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
 
-        const chunk = decoder.decode(value, { stream: true });
-        const lines = chunk.split("\n").filter(l => l.trim());
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
 
         for (const line of lines) {
-          try {
-            const data = JSON.parse(line);
-
-            if (data.type === "metadata") {
-              setMessages((prev) => prev.map(m => m.id === botMsgId ? {
-                ...m,
-                metadata: {
-                   retrieval_time: data.retrieval_time,
-                   category: data.category,
-                   subcategory: data.subcategory
-                },
-                sources: data.sources || []
-              } : m));
-            } else if (data.type === "agent_thought") {
-              setMessages((prev) => prev.map(m => m.id === botMsgId ? {
-                ...m,
-                agentThoughts: (m.agentThoughts || "") + data.text
-              } : m));
-            } else if (data.type === "content") {
-              fullText += data.text;
-              setMessages((prev) => prev.map(m => m.id === botMsgId ? { ...m, text: fullText } : m));
-              setIsTyping(false);
-            } else if (data.type === "done") {
-              setMessages((prev) => prev.map(m => m.id === botMsgId ? {
-                ...m,
-                metadata: { ...m.metadata, generation_time: data.generation_time }
-              } : m));
-            }
-          } catch (e) {
-            console.error("Error parsing stream chunk", e);
-          }
+          handleStreamLine(line);
         }
+      }
+
+      buffer += decoder.decode();
+      if (buffer.trim()) {
+        handleStreamLine(buffer);
+      }
+
+      if (!receivedGenerationTime) {
+        const fallbackGenTime = (performance.now() - streamStart) / 1000;
+        setMessages((prev) => prev.map(m => m.id === botMsgId ? {
+          ...m,
+          metadata: { ...m.metadata, generation_time: fallbackGenTime }
+        } : m));
       }
 
       conversationHistory.current.push({ question: text, answer: fullText });
@@ -409,39 +446,6 @@ function Dashboard() {
                   {displayName}
                 </span>
               </div>
-
-              {/* View toggle group */}
-              <div
-                className="flex items-center rounded-lg p-0.5 gap-0.5"
-                style={{ background: "rgba(255,255,255,0.04)", border: "1px solid #1e1e1e" }}
-              >
-                {(["list", "grid", "split"] as const).map((mode, idx) => {
-                  const icons = ["format_list_bulleted", "grid_view", "view_sidebar"];
-                  return (
-                    <button
-                      key={mode}
-                      onClick={() => setViewMode(mode)}
-                      className="view-toggle-btn"
-                      style={{
-                        background: viewMode === mode ? "rgba(212,175,55,0.12)" : "transparent",
-                        color: viewMode === mode ? "#D4AF37" : "#444",
-                      }}
-                      title={mode}
-                    >
-                      <span className="material-icons-round text-[14px]">{icons[idx]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* More menu */}
-              <button
-                className="view-toggle-btn"
-                title="More options"
-                style={{ color: "#444" }}
-              >
-                <span className="material-icons-round text-[16px]">more_horiz</span>
-              </button>
             </div>
           </div>
 
@@ -542,58 +546,12 @@ function Dashboard() {
           </div>
         </main>
 
-        {/* PDF Viewer Panel */}
-        {activePdf && (
-          <aside className="w-2/5 flex flex-col h-full relative overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            style={{ background: "#0f0f0f", borderLeft: "1px solid #1e1e1e" }}
-          >
-            <div
-              className="h-[54px] flex items-center justify-between px-5 shrink-0"
-              style={{ borderBottom: "1px solid #1e1e1e" }}
-            >
-              <span
-                className="font-bold text-xs uppercase tracking-widest truncate max-w-[80%] flex items-center gap-2"
-                style={{ color: "#aaaaaa" }}
-              >
-                <span className="material-icons-round text-[15px]" style={{ color: "#D4AF37" }}>menu_book</span>
-                {activePdf.filename.replace(/\.pdf$/i, "").slice(0, 30)} (Page {activePdf.page + 1})
-              </span>
-              <button
-                onClick={() => setActivePdf(null)}
-                className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-[#1e1e1e] transition-colors"
-                style={{ color: "#555" }}
-              >
-                <span className="material-icons-round text-[16px]">close</span>
-              </button>
-            </div>
-
-            <div className="flex-1 bg-[#000] relative overflow-hidden">
-              <iframe
-                src={`${API_URL}/api/pdf/${encodeURIComponent(activePdf.filename)}?token=${localStorage.getItem("lexved_token")}#page=${activePdf.page + 1}`}
-                className="w-full h-full border-none"
-              />
-            </div>
-
-            {activePdf.text && (
-              <div
-                className="h-[160px] shrink-0 p-4 overflow-y-auto"
-                style={{
-                  borderTop: "1px solid #1e1e1e",
-                  background: "#0f0f0f",
-                  borderLeft: "3px solid #D4AF37",
-                }}
-              >
-                <div className="flex items-center gap-1.5 mb-2 text-[0.6rem] font-bold uppercase tracking-widest" style={{ color: "#D4AF37" }}>
-                  <span className="material-icons-round text-[13px]">highlight</span>
-                  Highlighted Match Context
-                </div>
-                <p className="text-[0.75rem] leading-[1.6] italic font-mono whitespace-pre-wrap" style={{ color: "#888" }}>
-                  &quot;{activePdf.text}&quot;
-                </p>
-              </div>
-            )}
-          </aside>
-        )}
+        {/* PDF & Document Interactive Preview Drawer */}
+        <PdfPreviewDrawer
+          activePdf={activePdf}
+          onClose={() => setActivePdf(null)}
+          authFetch={authFetch}
+        />
 
         {/* Right Panel: Model Cards */}
         <ModelWheel activeModelId={activeModel} onModelChange={handleModelChange} />

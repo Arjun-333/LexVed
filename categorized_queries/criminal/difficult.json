@@ -1,0 +1,56 @@
+[
+  {
+    "id": "crim_diff_1",
+    "topic": "Section 138 NI Act: Quashing, Deposit of Money, and Enforceable Debt",
+    "query": "Summarizing across multiple Section 138 NI Act appeals, when can High Courts quash or refuse to quash cheque dishonour proceedings on grounds of court deposits, debt enforceability, or company conduct?",
+    "ground_truth": "Synthesizing the three Section 138 rulings: (1) In Rajneesh Aggarwal v. Amit J. Bhalla (2000), the Supreme Court held that criminal proceedings under Section 138 cannot be quashed merely because the accused deposited money in Court, and directed the proceedings to continue. (2) In A.V. Murthy v. B.S. Nagabasavanna (2002), the Court held that the High Court erred in quashing a complaint at the threshold by concluding the cheque was not for a legally enforceable debt/liability, leaving such defences for trial. (3) In Pankaj Mehra v. State of Maharashtra (2000), the Court dismissed the appeals allowing the Section 138 trial to proceed while clarifying that adverse High Court observations made in writ proceedings regarding suppression of facts would not prejudice the company during trial.",
+    "source_pdfs": [
+      "backend/data/PDF/CRIMINAL/2000/Pankaj_Mehra_And_Anr_Etc_vs_State_Of_Maharashtra_And_Ors_on_15_February_2000_1.pdf",
+      "backend/data/PDF/CRIMINAL/2000/Rajneesh_Aggarwal_vs_Amit_J_Bhalla_on_4_January_2000_1.pdf",
+      "backend/data/PDF/CRIMINAL/2002/A_V_Murthy_vs_B_S_Nagabasavanna_on_8_February_2002_1.pdf"
+    ]
+  },
+  {
+    "id": "crim_diff_2",
+    "topic": "Bail & Anticipatory Bail (Sections 438 & 439 CrPC)",
+    "query": "Across Supreme Court decisions on Sections 438 and 439 CrPC, what principles govern expeditious disposal of bail after anticipatory bail rejection, judicial impartiality in gender-related bail conditions, and appellate scrutiny of bail orders?",
+    "ground_truth": "Synthesizing the three bail judgments: (1) In Adri Dharan Das v. State of West Bengal (2005), upon rejecting anticipatory bail under Section 438, the Supreme Court directed that any regular bail application filed before the Sessions Judge be disposed of expeditiously (within 3 days) with all records produced without adjournment. (2) In Aparna Bhat v. State of M.P. (2021), involving a Section 438 application in a gender-related offence, the Court emphasized that judges must remain impartial in words and action and avoid insensitive bail conditions that inflict cruelty on survivors. (3) In Ajwar v. Waseem (2024), reviewing regular bail orders under Section 439 in a murder case, the Court examined infirmities in the impugned bail orders without expressing an opinion on trial merits, while preserving liberty to apply for bail if new circumstances emerge.",
+    "source_pdfs": [
+      "backend/data/PDF/CRIMINAL/2005/Adri_Dharan_Das_vs_State_Of_West_Bengal_on_21_February_2005_1.pdf",
+      "backend/data/PDF/CRIMINAL/2021/Aparna_Bhat_vs_The_State_Of_Madhya_Pradesh_on_18_March_2021_1.pdf",
+      "backend/data/PDF/CRIMINAL/2024/Ajwar_vs_Waseem_on_17_May_2024_1.pdf"
+    ]
+  },
+  {
+    "id": "crim_diff_3",
+    "topic": "Cruelty, Abetment of Suicide, and Dowry Death (Sections 498A, 306, 304B IPC)",
+    "query": "How do Supreme Court judgments distinguish evidentiary sufficiency and convictions across Sections 498A, 306, and 304B IPC?",
+    "ground_truth": "Synthesizing the three judgments: (1) In Amalendu Pal @ Jhantu v. State of West Bengal (2009), the Supreme Court set aside the conviction under Section 306 IPC (abetment of suicide) while upholding the conviction under Section 498A IPC. (2) In Gurdeep Singh v. State of Punjab (2011), involving charges under Sections 304B and 498A IPC, the Court acquitted the appellant because key prosecution witnesses (the deceased's father and brother) had not had their statements recorded under Section 161 CrPC, destroying the substratum of the prosecution story. (3) In Kashmir Kaur v. State of Punjab (2012), under Sections 304B/34 and 498A IPC, the Court dismissed the appeal of appellant no. 1 and cancelled her bail bond to serve the remaining sentence (while dismissing the deceased co-appellant's appeal as infructuous).",
+    "source_pdfs": [
+      "backend/data/PDF/CRIMINAL/2009/Amalendu_Pal_Jhantu_vs_State_Of_West_Bengal_on_11_November_2009_1.pdf",
+      "backend/data/PDF/CRIMINAL/2011/Gurdeep_Singh_vs_State_Of_Punjab_Ors_on_25_August_2011_1.pdf",
+      "backend/data/PDF/CRIMINAL/2012/Kashmir_Kaur_Anr_vs_State_Of_Punjab_on_12_December_2012_1.pdf"
+    ]
+  },
+  {
+    "id": "crim_diff_4",
+    "topic": "Section 34 IPC Common Intention, Private Defence, and Juvenile Inquiry",
+    "query": "Across Supreme Court cases involving Section 34 IPC, how does common intention affect sentencing, when is a plea of private defence rejected, and what procedure applies if an appellant claims juvenility?",
+    "ground_truth": "Synthesizing the three Section 34 IPC judgments: (1) In Bhupinder Sharma v. State of H.P. (2003), the Court held that a member of a group acting in furtherance of common intention (present and waiting for his turn while undressing) attracts the minimum prescribed sentence under Section 34 without special reasons for reduction. (2) In Babulal Bhagwan Khandare v. State of Maharashtra (2004), the Court rejected the plea of right of private defence because there was no material showing apprehension of danger or threat to life, and private defence cannot be used as a pretence to launch an offensive. (3) In Gurpreet Singh v. State of Punjab (2005), while upholding conviction, the Court called for a trial court report with party evidence on whether one appellant was a juvenile under Section 2(h) of the Juvenile Justice Act, 1986 on the date of occurrence.",
+    "source_pdfs": [
+      "backend/data/PDF/CRIMINAL/2003/Bhupinder_Sharma_vs_State_Of_Himachal_Pradesh_on_16_October_2003_1.pdf",
+      "backend/data/PDF/CRIMINAL/2004/Babulal_Bhagwan_Khandare_Anr_vs_State_Of_Maharashtra_on_2_December_2004_1.pdf",
+      "backend/data/PDF/CRIMINAL/2005/Gurpreet_Singh_vs_State_Of_Punjab_on_9_November_2005_1.pdf"
+    ]
+  },
+  {
+    "id": "crim_diff_5",
+    "topic": "Authorised Investigation and Approver Immunity in Criminal Trials",
+    "query": "Summarizing across Supreme Court criminal appeals, when are High Court orders quashing investigations for lack of authorisation reversed, and when is immunity granted to an approver who has already tendered evidence?",
+    "ground_truth": "Synthesizing both judgments: (1) In State of M.P. v. Shri Ram Singh (2000), the Supreme Court set aside High Court judgments that had quashed proceedings on the ground that the investigation was not conducted by an authorised officer under Section 17, holding that the Superintendent of Police had applied his mind in authorising the investigation and directing the trial to proceed. (2) In Jasbir Singh v. Vipin Kumar Jaggi (2001), the Supreme Court upheld the High Court's grant of pardon/immunity to respondent no. 1, noting that since he had already tendered the promised evidence after the High Court's decision, refusing immunity would be both illegal and unjust.",
+    "source_pdfs": [
+      "backend/data/PDF/CRIMINAL/2000/State_Of_Madhya_Pradesh_Ors_vs_Shri_Ram_Singh_on_1_February_2000_1.pdf",
+      "backend/data/PDF/CRIMINAL/2001/Jasbir_Singh_vs_Vipin_Kumar_Jaggi_And_Ors_on_16_August_2001_1.pdf"
+    ]
+  }
+]

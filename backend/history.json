@@ -1,6 +1,495 @@
 [
     {
-        "id": 76,
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-12-23 09:28",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 24.45829486846924,
+            "e2e_lat": 398.08829045295715,
+            "ans_length": 646,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-12-01 14:30",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 17.324732065200806,
+            "e2e_lat": 93.61278653144836,
+            "ans_length": 615,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-12-01 14:25",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 17.324732065200806,
+            "e2e_lat": 178.69653248786926,
+            "ans_length": 613,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-12-01 12:41",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 16.44965410232544,
+            "e2e_lat": 44.79234957695007,
+            "ans_length": 642,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 13:52",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 4.8681480884552,
+            "e2e_lat": 230.14830470085144,
+            "ans_length": 761,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 13:43",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 4.8681480884552,
+            "e2e_lat": 32.52891993522644,
+            "ans_length": 602,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 13:17",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 57.578590631484985,
+            "e2e_lat": 19.873292207717896,
+            "ans_length": 574,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 12:53",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.253190517425537,
+            "e2e_lat": 43.91356801986694,
+            "ans_length": 496,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 101,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 12:43",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.114278316497803,
+            "e2e_lat": 44.00929617881775,
+            "ans_length": 514,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 100,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 12:40",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.137701749801636,
+            "e2e_lat": 24.545498847961426,
+            "ans_length": 539,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 99,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 12:39",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.137701749801636,
+            "e2e_lat": 40.563796520233154,
+            "ans_length": 443,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 98,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 12:32",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.137701749801636,
+            "e2e_lat": 39.55307650566101,
+            "ans_length": 515,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 97,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-11-23 12:25",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 3.624201536178589,
+            "e2e_lat": 19.492594480514526,
+            "ans_length": 368,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 96,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 12:22",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 14.358044385910034,
+            "e2e_lat": 38.77353811264038,
+            "ans_length": 523,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 95,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 12:12",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 17.574530601501465,
+            "e2e_lat": 41.79376792907715,
+            "ans_length": 531,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 94,
+        "query": "who is gurpreet singh?",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-11-23 11:37",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.696239471435547,
+            "e2e_lat": 17.087480545043945,
+            "ans_length": 242,
+            "routed_model": "llama-3.1-8b-instant"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 93,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-23 11:30",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 17.03871440887451,
+            "e2e_lat": 51.27896308898926,
+            "ans_length": 613,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 92,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-20 00:10",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 16.34363031387329,
+            "e2e_lat": 254.30728483200073,
+            "ans_length": 596,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 91,
+        "query": "Nirbhaya case",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-11-19 11:20",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 6.047366619110107,
+            "e2e_lat": 31.65418028831482,
+            "ans_length": 350,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 90,
+        "query": "POCSO cases",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-11-19 11:16",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 3.865666389465332,
+            "e2e_lat": 31.559942722320557,
+            "ans_length": 540,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 89,
+        "query": "Explain Section 302 IPC with landmark cases",
+        "category": "Criminal",
+        "subcategory": "Property",
+        "date": "2026-11-19 09:47",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 25.820695400238037,
+            "e2e_lat": 49.46240782737732,
+            "ans_length": 550,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 88,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-09-28 12:02",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 0,
+            "e2e_lat": 84.2371654510498,
+            "ans_length": 247,
+            "tools_used": [
+                "retrieve_documents"
+            ],
+            "agent_steps": 2
+        },
+        "username": "user"
+    },
+    {
+        "id": 87,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-09-28 12:00",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 15.66056776046753,
+            "e2e_lat": 21.393556833267212,
+            "ans_length": 208,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "user"
+    },
+    {
+        "id": 86,
+        "query": "Under Section 319 of the Cr.P.C., can a trial court add new individuals as accused persons based merely on suspicion?",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-09-28 00:38",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 0,
+            "e2e_lat": 19.247403383255005,
+            "ans_length": 8,
+            "tools_used": [
+                "retrieve_documents"
+            ],
+            "agent_steps": 2
+        },
+        "username": "admin"
+    },
+    {
+        "id": 85,
+        "query": "What are the essential defenses or statutory requirements that a complainant must satisfy before filing this complaint?",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-09-28 00:38",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 13.223952531814575,
+            "e2e_lat": 38.90319085121155,
+            "ans_length": 322,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 84,
+        "query": "Does the introduction of a Family Benefit Scheme by an employer completely extinguish a dependent's right to claim compassionate appointment?",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-09-28 00:37",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 13.058134317398071,
+            "e2e_lat": 7.232063055038452,
+            "ans_length": 240,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 83,
+        "query": "Can a criminal complaint under Section 138 of the Negotiable Instruments Act be maintained against a guarantor who issues a cheque solely to secure the debt of the principal debtor?",
+        "category": "Criminal",
+        "subcategory": "General",
+        "date": "2026-09-28 00:37",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 25.716069221496582,
+            "e2e_lat": 5.799217939376831,
+            "ans_length": 197,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 82,
+        "query": "Under Section 319 of the Cr.P.C., can a trial court add new individuals as accused persons based merely on suspicion?",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-09-28 00:37",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 0,
+            "e2e_lat": 11.778717041015625,
+            "ans_length": 8,
+            "tools_used": [
+                "retrieve_documents"
+            ],
+            "agent_steps": 2
+        },
+        "username": "admin"
+    },
+    {
+        "id": 81,
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-09-28 00:34",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 5.488010883331299,
+            "e2e_lat": 11.298955917358398,
+            "ans_length": 224,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "user"
+    },
+    {
+        "id": 80,
+        "query": "What are the essential defenses or statutory requirements that a complainant must satisfy before filing this complaint?",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-09-28 00:34",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 13.223952531814575,
+            "e2e_lat": 21.643605709075928,
+            "ans_length": 198,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 79,
+        "query": "Does the introduction of a Family Benefit Scheme by an employer completely extinguish a dependent's right to claim compassionate appointment?",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-09-28 00:33",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 13.058134317398071,
+            "e2e_lat": 20.074544429779053,
+            "ans_length": 240,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 78,
+        "query": "Can a criminal complaint under Section 138 of the Negotiable Instruments Act be maintained against a guarantor who issues a cheque solely to secure the debt of the principal debtor?",
+        "category": "Criminal",
+        "subcategory": "General",
+        "date": "2026-09-28 00:33",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 25.716069221496582,
+            "e2e_lat": 30.932788610458374,
+            "ans_length": 183,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin"
+    },
+    {
+        "id": 77,
         "query": "kjfvndfvvvvvvvvvvvvvvvvvvvvvvvvxjnssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -15,7 +504,7 @@
         "username": "admin"
     },
     {
-        "id": 75,
+        "id": 76,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -30,7 +519,7 @@
         "username": "admin"
     },
     {
-        "id": 74,
+        "id": 75,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
         "subcategory": "Property",
@@ -45,7 +534,7 @@
         "username": "admin"
     },
     {
-        "id": 73,
+        "id": 74,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
         "subcategory": "Property",
@@ -60,7 +549,7 @@
         "username": "admin"
     },
     {
-        "id": 72,
+        "id": 73,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
         "subcategory": "Property",
@@ -75,7 +564,7 @@
         "username": "admin"
     },
     {
-        "id": 71,
+        "id": 72,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -90,7 +579,7 @@
         "username": "admin"
     },
     {
-        "id": 70,
+        "id": 71,
         "query": "Bail Grounds 2024",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -105,7 +594,7 @@
         "username": "admin"
     },
     {
-        "id": 69,
+        "id": 70,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
         "subcategory": "Property",
@@ -120,7 +609,7 @@
         "username": "admin"
     },
     {
-        "id": 68,
+        "id": 69,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -135,7 +624,7 @@
         "username": "admin"
     },
     {
-        "id": 67,
+        "id": 68,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -150,7 +639,7 @@
         "username": "admin"
     },
     {
-        "id": 66,
+        "id": 67,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -165,7 +654,7 @@
         "username": "admin"
     },
     {
-        "id": 65,
+        "id": 66,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -180,7 +669,7 @@
         "username": "admin"
     },
     {
-        "id": 64,
+        "id": 65,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -195,7 +684,7 @@
         "username": "admin"
     },
     {
-        "id": 63,
+        "id": 64,
         "query": "Explain Section 302 IPC with landmark cases",
         "category": "Criminal",
         "subcategory": "Property",
@@ -210,7 +699,7 @@
         "username": "admin"
     },
     {
-        "id": 62,
+        "id": 63,
         "query": "Abhishek Banerjee Case summary",
         "category": "Uncategorized",
         "subcategory": "General",
@@ -223,6 +712,21 @@
             "routed_model": "llama-3.1-8b-instant"
         },
         "username": "admin"
+    },
+    {
+        "query": "Abhishek Banerjee Case summary",
+        "category": "Uncategorized",
+        "subcategory": "General",
+        "date": "2026-07-21 10:29",
+        "status": "verified",
+        "metrics": {
+            "retrieval_lat": 17.35122299194336,
+            "e2e_lat": 37.81139850616455,
+            "ans_length": 307,
+            "routed_model": "llama-3.3-70b-versatile"
+        },
+        "username": "admin",
+        "id": 62
     },
     {
         "id": 61,
@@ -964,132 +1468,6 @@
             "retrieval_lat": 1.3925034999847412,
             "e2e_lat": 6.197567939758301,
             "ans_length": 161
-        },
-        "username": "admin"
-    },
-    {
-        "id": 9,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:19",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.3925034999847412,
-            "e2e_lat": 1.1852736473083496,
-            "ans_length": 17
-        },
-        "username": "admin"
-    },
-    {
-        "id": 8,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:16",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.3925034999847412,
-            "e2e_lat": 6.316994667053223,
-            "ans_length": 244
-        },
-        "username": "admin"
-    },
-    {
-        "id": 7,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:11",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.3925034999847412,
-            "e2e_lat": 16.305529594421387,
-            "ans_length": 295
-        },
-        "username": "admin"
-    },
-    {
-        "id": 6,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:10",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.3925034999847412,
-            "e2e_lat": 2.118453025817871,
-            "ans_length": 14
-        },
-        "username": "admin"
-    },
-    {
-        "id": 5,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 17:02",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 7.919261693954468,
-            "e2e_lat": 2.435642957687378,
-            "ans_length": 200
-        },
-        "username": "admin"
-    },
-    {
-        "id": 4,
-        "query": "Can a person convicted of a criminal offence whose conviction has not been suspended be appointed as Chief Minister?",
-        "category": "Criminal",
-        "subcategory": "General",
-        "date": "2026-05-14 16:55",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 7.919261693954468,
-            "e2e_lat": 11.764270544052124,
-            "ans_length": 236
-        },
-        "username": "admin"
-    },
-    {
-        "id": 3,
-        "query": "Explain Section 302 IPC with landmark cases",
-        "category": "Criminal",
-        "subcategory": "Property",
-        "date": "2026-05-14 16:35",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.2819054126739502,
-            "e2e_lat": 3.270131826400757,
-            "ans_length": 92
-        },
-        "username": "admin"
-    },
-    {
-        "id": 2,
-        "query": "Explain Section 302 IPC with landmark cases",
-        "category": "Criminal",
-        "subcategory": "Property",
-        "date": "2026-05-14 16:34",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.2819054126739502,
-            "e2e_lat": 4.718062162399292,
-            "ans_length": 62
-        },
-        "username": "admin"
-    },
-    {
-        "id": 1,
-        "query": "Explain Section 302 IPC with landmark cases",
-        "category": "Criminal",
-        "subcategory": "Property",
-        "date": "2026-05-14 16:32",
-        "status": "verified",
-        "metrics": {
-            "retrieval_lat": 1.2819054126739502,
-            "e2e_lat": 2.6538405418395996,
-            "ans_length": 145
         },
         "username": "admin"
     }

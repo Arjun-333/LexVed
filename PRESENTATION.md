@@ -452,23 +452,44 @@ This summary outlines the core engineering choices behind the LexVed platform:
 
 ---
 
-# Handover Verification
+# Modernized Executive UI (September 2026 Release)
 
-We can verify these architectures and performance profiles using the scripts under the `/backend` folder:
+The frontend presentation layer has been completely redesigned around an executive, dark-gold aesthetic with key operational features:
 
+1. **Interactive Model Wheel (Omnitrix UI)**:
+   - Header-mounted animated selector allowing real-time switching between Fast RAG, Deep Reasoning, Cohere Resilient, and Agent Swarm.
+   - Live telemetry badges displaying active Pinecone and Ollama connectivity.
+2. **Interactive Split-Screen PDF Viewer**:
+   - 60% Chat / 40% PDF split viewport when clicking any case citation badge.
+   - Loads the exact referenced page with an active sentence highlight panel.
+3. **High-Prestige Landing Page & Dual-Role Auth**:
+   - Landing page detailing core technological pillars.
+   - Dual-role authentication modal supporting Legal Researcher and System Administrator profiles.
+
+---
+
+# Handover & QA Verification
+
+You can verify all architectures, live streaming, and legal retrieval quality using the test suite and verification scripts:
+
+* **End-to-End QA Test Suite (Legal Benchmark Queries)**:
+  ```bash
+  backend/venv/bin/python backend/scratch/qa_suite.py
+  ```
 * **Single-Agent System**:
   ```bash
-  venv/bin/python scratch/test_agent.py
+  backend/venv/bin/python backend/scratch/test_agent.py
   ```
 * **Short & Long-Term Memory**:
   ```bash
-  venv/bin/python scratch/test_memory.py
+  backend/venv/bin/python backend/scratch/test_memory.py
   ```
 * **Real-Time Token Streaming**:
   ```bash
-  venv/bin/python scratch/test_astream_fastapi.py
+  backend/venv/bin/python backend/scratch/test_astream_fastapi.py
   ```
 * **Workflow Automation**:
   ```bash
-  venv/bin/python scratch/test_workflow.py
+  backend/venv/bin/python backend/scratch/test_workflow.py
   ```
+

@@ -63,50 +63,89 @@ The frontend is built on Next.js 14 and Framer Motion, delivering a premium, gla
 
 - Python 3.10+
 - Node.js 18+
-- Docker (for Qdrant deployment)
-- API Keys: Pinecone, Hugging Face Token (HF_TOKEN)
+- API Keys: Pinecone, Hugging Face Token (HF_TOKEN), Groq / NVIDIA / Cohere (optional fallbacks)
 
-## Initialization and Setup
+---
 
-### 1. Vector Database Deployment
-Start the local Qdrant instance:
-```bash
-docker run -p 6333:6333 -p 6334:6334 qdrant/qdrant
-```
+## Quick Start: Project Run Commands
 
-### 2. Backend Environment
-Navigate to the backend directory, initialize the environment, and start the server:
+### 1. Launch the Backend Server (FastAPI on Port 5000)
+Open a new terminal and run:
 ```bash
 cd backend
-python3 -m venv venv
 source venv/bin/activate
-pip install -r ../requirements.txt
-python3 -m spacy download en_core_web_sm
-
-# Environment Configuration (.env required)
-# PINECONE_API_KEY=your_key
-# PINECONE_INDEX_NAME=lexved-index
-# HF_TOKEN=your_token
-
-python3 app.py
+python app.py
 ```
-The backend initializes at `http://localhost:5000`.
+* The backend will warm up `BAAI/bge-m3` weights, connect to Pinecone vector storage, and initialize at `http://localhost:5000`.
+* API Health check: `curl http://localhost:5000/api/health`
 
-### 3. Frontend Environment
-Navigate to the frontend directory, install dependencies, and launch the application:
+### 2. Launch the Frontend UI (Next.js on Port 3000)
+Open a second terminal and run:
+
+**Development Mode:**
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
-The frontend initializes at `http://localhost:3000`.
+
+**High-Performance Production Mode:**
+```bash
+cd frontend
+npm run build
+PORT=3000 node .next/standalone/server.js
+```
+* The web application will be accessible at **[http://localhost:3000](http://localhost:3000)**.
+
+---
+
+### 3. One-Command Full Stack Startup
+To launch both Backend and Frontend concurrently from the project root:
+```bash
+# Terminal 1: Backend
+(cd backend && source venv/bin/activate && python app.py) &
+
+# Terminal 2: Frontend
+(cd frontend && npm run dev)
+```
+
+---
+
+### 4. Default Access Credentials
+LexVed incorporates role-based access control with secure HMAC-SHA256 hashed authentication:
+
+| Role | Username | Password | Access Privileges |
+|---|---|---|---|
+| **Legal Researcher** | `user` | `lexved2025` | Universal & Agentic Chat, Case Ingestion, Document Viewer & Highlight Drawer |
+| **System Administrator** | `admin` | `lexved@admin` | Full Access, Global Query History, System Health, KPI Audit |
+
+---
+
+### 5. Running the Evaluation Benchmarks
+
+* **Agentic LangGraph Benchmark (`nemotron_agentic.ipynb`):**
+  Evaluates the Autonomous LangGraph cyclic state machine against the Enhanced RAG pipeline using `nvidia/nemotron-3-ultra-550b-a55b` across all 31 KPIs (M1–M31) with automatic 5-query checkpointing and landscape PDF audit generation.
+* **Primitive vs. Enhanced Benchmark (`nemotron.ipynb`):**
+  Evaluates baseline Primitive RAG vs. Enhanced Multi-Stage RAG on an NVIDIA A100 GPU.
 
 ## Interactive Operations
 
+### Dynamic Model Wheel (Omnitrix UI)
+The workspace header features an interactive **Model Wheel** to switch reasoning engines in real-time:
+* **⚡ Fast RAG**: Low-latency single-pass extraction (`llama-3.1-8b-instant`).
+* **🧠 Deep Reasoning**: High-parameter legal brief synthesis (`llama-3.3-70b-versatile`).
+* **🔄 Resilient Fallback**: Cloud failover engine via Cohere (`command-r-08-2024`).
+* **🤖 Agent Swarm**: Autonomous multi-step LangGraph tool loops with compliance auditing.
+
 ### Fast vs. Agentic Mode
-The interface includes a toggle switch allowing users to dictate the execution pipeline:
-* **Fast Mode (Disabled):** Triggers the legacy, single-pass generation pipeline for immediate answers.
-* **Agentic Mode (Enabled):** Activates the Multi-Agent architecture, generating visible reasoning chains and deep contextual synthesis.
+The input bar includes an interactive glassmorphic mode pill:
+* **Standard Mode (Default):** Fixed high-performance RAG (query decomposition → hybrid search → RRF → CrossEncoder → stream).
+* **Agentic Mode:** Activates the LangGraph state machine with dynamic tool selection (`retrieve_documents`, `extract_citations`, `extract_entities`, `deidentify_text`, and factual compliance audit loopbacks).
+
+### Automated Model Fallback Hierarchy
+To guarantee institutional reliability, `generator.py` utilizes cascaded failover:
+1. **Primary**: Fast Groq / Hugging Face cloud endpoints.
+2. **Secondary Cloud Fallback**: Automated fallback to Cohere (`command-r-08-2024`) upon token depletion (HTTP 402/429).
+3. **Local Failover**: Local GPU-accelerated Ollama instances (`qwen2.5:7b`, `llama3:8b`).
 
 ### Pipeline Comparisons
 The Metrics Dashboard includes a dedicated "Pipelines" tab, allowing administrators to execute and compare the performance of the Baseline Primitive Pipeline against the Enhanced Multi-Agent Pipeline across a 26-KPI benchmark suite.

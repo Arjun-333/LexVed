@@ -31,6 +31,18 @@ function deduplicateSources(sources: Source[]): Source[] {
   });
 }
 
+function downloadPdf(filename: string) {
+  const token = typeof window !== "undefined" ? localStorage.getItem("lexved_token") : null;
+  const finalFilename = filename.toLowerCase().endsWith(".pdf") ? filename : `${filename}.pdf`;
+  const url = `${API_URL}/api/pdf/${encodeURIComponent(finalFilename)}?token=${token || ""}&download=true`;
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = finalFilename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
 function openPdf(filename: string, page: number) {
   // Open PDF in a new tab via the backend API with page fragment and secure token
   const token = typeof window !== "undefined" ? localStorage.getItem("lexved_token") : null;
@@ -44,6 +56,8 @@ function openPdf(filename: string, page: number) {
     window.open(finalUrl, "_blank");
   }
 }
+
+export { downloadPdf, openPdf };
 
 export default function CitationCard({ citations, sources, onCitationClick }: CitationCardProps) {
   // Merge parsed citations with structured sources
@@ -88,6 +102,7 @@ export default function CitationCard({ citations, sources, onCitationClick }: Ci
             key={i}
             onClick={() => {
               if (item.hasLink) {
+                // Single-click: Preview the citation & highlighted context
                 if (onCitationClick) {
                   onCitationClick(item.file, item.page, item.text);
                 } else {
@@ -97,13 +112,25 @@ export default function CitationCard({ citations, sources, onCitationClick }: Ci
                 navigator.clipboard.writeText(`${item.file}, Page: ${item.page + 1}`);
               }
             }}
+            onDoubleClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              if (item.hasLink) {
+                // Double-click: Download the PDF directly
+                try {
+                  downloadPdf(item.file);
+                } catch (err) {
+                  console.error("PDF download failed", err);
+                }
+              }
+            }}
             className="group flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[0.72rem] transition-all duration-300 cursor-pointer hover:scale-105 max-w-full min-w-0"
             style={{
               background: "var(--surface-hover)",
               border: "1px solid var(--border)",
               color: "var(--text-secondary)",
             }}
-            title={item.hasLink ? `Open: ${item.file} (Page ${item.page + 1})` : `Click to copy: ${item.file}`}
+            title={item.hasLink ? `Click to preview citation • Double-click to download PDF (${item.file})` : `Click to copy: ${item.file}`}
           >
             <span className="material-icons-round text-[11px] opacity-40 group-hover:opacity-100 group-hover:text-[var(--accent)] transition-all shrink-0">
               {item.hasLink ? "open_in_new" : "description"}

@@ -28,7 +28,7 @@ def generate_with_ollama_stream(prompt, model=None):
         "prompt": prompt,
         "stream": True,
         "options": {
-            "temperature": 0.2,
+            "temperature": 0.0,
             "num_ctx": 4096 # Limit context window to keep reasoning fast
         }
     }
@@ -78,7 +78,7 @@ def generate_with_groq_stream(prompt, model):
         "model": mapped_model,
         "messages": [{"role": "user", "content": prompt}],
         "stream": True,
-        "temperature": 0.2
+        "temperature": 0.0
     }
     max_retries = 6
     for attempt in range(max_retries):
@@ -131,7 +131,8 @@ def generate_with_cohere_stream(prompt):
         client = cohere.ClientV2(api_key)
         response = client.chat_stream(
             model="command-r-08-2024",
-            messages=[{"role": "user", "content": prompt}]
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.0
         )
         for chunk in response:
             if chunk.type == "content-delta":
@@ -182,6 +183,7 @@ def generate_answer_stream(question, context, model=None, history=None):
         "Answer the question primarily using the provided legal context. "
         "CRITICAL: If the context is insufficient, you may supplement with your internal pre-trained legal expertise, "
         "but you MUST clearly state when you are using general knowledge versus context-specific data.\n\n"
+        "FORMATTING: Structure your legal answer with clear section subheadings (e.g. '### Section 302 IPC: Definition and Application' or '### Landmark Cases:'). Do NOT wrap section headings in asterisks like **Heading:**. Format statutory provisions and direct extracts as blockquotes using '>'.\n\n"
         "CITATIONS: For context-specific data, you MUST cite the exact [Source: filename.pdf, Page: X] "
         "found in the context headers. Do NOT use legal citations like 'AIR 1989' for the [Source] tag; "
         "use the literal filename provided in the context.\n\n"

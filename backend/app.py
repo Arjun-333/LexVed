@@ -428,30 +428,29 @@ async def chat(req: ChatRequest, user: dict = Depends(get_current_user)):
 
     context = ""
     from src.retrieval.compressor import compress_text
+    from src.utils.page_resolver import resolve_chunk_page
+
     for m in res:
         source = os.path.basename(m.payload.get("source", "Unknown"))
-        page_val = m.payload.get("page")
-        # Display logic: If 0, show 1. If any other number, show exact.
-        if isinstance(page_val, int):
-            display_page = page_val if page_val > 0 else 1
-        else:
-            display_page = page_val or "?"
+        txt = m.payload.get("text", "")
+        stored_pg = m.payload.get("page")
+        real_pg = resolve_chunk_page(m.payload.get("source", ""), txt, stored_pg)
         
         # Apply Query-Aware Context Compression
-        compressed_segment = compress_text(req.message, m.payload['text'])
-        context += f"\n[Source: {source}, Page: {display_page}]\n{compressed_segment}\n"
+        compressed_segment = compress_text(req.message, txt)
+        context += f"\n[Source: {source}, Page: {real_pg}]\n{compressed_segment}\n"
 
     full_answer = ""
     # Collect source references for citation linking
     sources = []
     for m in res:
         src = os.path.basename(m.payload.get("source", "Unknown"))
-        pg_val = m.payload.get("page")
-        # For the sidebar: match the exact page or default to 1 if 0/None
-        display_pg = pg_val if (isinstance(pg_val, int) and pg_val > 0) else 1
+        txt = m.payload.get("text", "")
+        stored_pg = m.payload.get("page")
+        real_pg = resolve_chunk_page(m.payload.get("source", ""), txt, stored_pg)
         full_path = m.payload.get("source", "")
-        compressed_segment = compress_text(req.message, m.payload['text'])
-        sources.append({"file": src, "page": display_pg - 1, "path": full_path, "text": compressed_segment})
+        compressed_segment = compress_text(req.message, txt)
+        sources.append({"file": src, "page": real_pg - 1, "path": full_path, "text": compressed_segment})
 
     def stream_response():
         nonlocal full_answer
@@ -465,10 +464,8 @@ async def chat(req: ChatRequest, user: dict = Depends(get_current_user)):
         }) + "\n"
 
         # ── Dynamic Model Selection & Complexity Routing ──
-        yield json.dumps({"type": "agent_thought", "text": "Determining query complexity and routing to optimal model..."}) + "\n"
         target_model = determine_query_complexity(req.message)
-        yield json.dumps({"type": "agent_thought", "text": f"Query routed to: {target_model}"}) + "\n"
-        
+
         # ── Local Cluster Warm-up Detection ──
         local_models = ["llama3", "qwen2.5:7b"]
         if target_model in local_models:
@@ -478,8 +475,6 @@ async def chat(req: ChatRequest, user: dict = Depends(get_current_user)):
                 if r.status_code == 200:
                     running_models = [m["name"] for m in r.json().get("models", [])]
                     is_warm = any(target_model in m for m in running_models)
-                    if not is_warm:
-                        yield json.dumps({"type": "agent_thought", "text": f"Initializing {target_model} cluster. Loading neural weights into local GPU memory..."}) + "\n"
             except:
                 pass
 
@@ -487,7 +482,6 @@ async def chat(req: ChatRequest, user: dict = Depends(get_current_user)):
         actual_model = "llama-3.1-8b-instant" if target_model == "ensemble" else target_model
 
         # ── Generate Context-Grounded Answer Stream ──
-        yield json.dumps({"type": "agent_thought", "text": "Analyzing context and generating legal synthesis..."}) + "\n"
         for chunk in generate_answer_stream(req.message, context, model=actual_model, history=req.history):
             full_answer += chunk
             yield json.dumps({"type": "content", "text": chunk}) + "\n"
@@ -503,28 +497,58 @@ async def chat(req: ChatRequest, user: dict = Depends(get_current_user)):
 
     return StreamingResponse(stream_response(), media_type="application/x-ndjson")
 
-# ─── PDF File Serving — Authenticated ─────────────────────────────
+# ─── PDF File Serving & Content Extraction — Authenticated ────────────────
+
+from src.utils.page_resolver import find_pdf_file, resolve_chunk_page
+
+@app.get("/api/pdf-content/{filename:path}")
+async def get_pdf_page_content(filename: str, page: int = Query(0), snippet: str = Query(None), token: str = Query(None), user: dict = Depends(get_current_user)):
+    """Extract page text content from the PDF for highlighted preview, resolving real page if snippet is provided."""
+    full_path, actual_filename = find_pdf_file(filename)
+    if not full_path:
+        raise HTTPException(status_code=404, detail=f"PDF not found: {filename}")
+    
+    try:
+        import fitz
+        doc = fitz.open(full_path)
+        total_pages = len(doc)
+        
+        target_page = page
+        # If snippet provided, search for the page containing this exact snippet probe
+        if snippet and len(snippet.strip()) >= 6 and total_pages > 1:
+            words = [w for w in snippet.replace("\n", " ").split() if len(w) > 2]
+            probe1 = " ".join(words[:6]).lower() if len(words) >= 6 else snippet.strip().lower()
+            probe2 = " ".join(words[2:8]).lower() if len(words) >= 8 else ""
+            probe3 = " ".join(words[-6:]).lower() if len(words) >= 12 else ""
+            for idx, p in enumerate(doc):
+                txt = p.get_text().lower()
+                if (probe1 and probe1 in txt) or (probe2 and probe2 in txt) or (probe3 and probe3 in txt):
+                    target_page = idx
+                    break
+
+        page_idx = max(0, min(target_page, total_pages - 1))
+        page_text = doc[page_idx].get_text()
+        return {
+            "filename": actual_filename,
+            "page": page_idx,
+            "total_pages": total_pages,
+            "text": page_text
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to read PDF text: {str(e)}")
 
 @app.get("/api/pdf/{filename:path}")
-async def serve_pdf(filename: str, token: str = Query(None), user: dict = Depends(get_current_user)):
-    """Serve a PDF from the data directory for citation viewing."""
-    # Note: If token is provided in query, we can skip the header check
-    # The get_current_user dependency already checks the header. 
-    # If the user is viewing via a link, we need to handle the case where get_current_user fails.
-    # To support deep links from external tabs, we allow the token in query.
-    
+async def serve_pdf(filename: str, download: bool = Query(False), token: str = Query(None), user: dict = Depends(get_current_user)):
+    """Serve a PDF from the data directory for citation viewing and downloading."""
     from fastapi.responses import FileResponse
-    # Search for the file in the data directory
-    pdf_dir = "data/PDF"
-    filename_lower = filename.lower()
-    for root, dirs, files in os.walk(pdf_dir):
-        for f in files:
-            f_lower = f.lower()
-            # Direct match or match without extension
-            if f_lower == filename_lower or f_lower.replace(".pdf", "") == filename_lower:
-                full_path = os.path.join(root, f)
-                return FileResponse(full_path, media_type="application/pdf", filename=f)
-    raise HTTPException(status_code=404, detail=f"PDF not found: {filename}")
+    full_path, actual_filename = find_pdf_file(filename)
+    if not full_path:
+        raise HTTPException(status_code=404, detail=f"PDF not found: {filename}")
+        
+    headers = {}
+    if download:
+        headers["Content-Disposition"] = f'attachment; filename="{actual_filename}"'
+    return FileResponse(full_path, media_type="application/pdf", filename=actual_filename, headers=headers)
 
 # ─── Health Check — Authenticated ─────────────────────────────────
 

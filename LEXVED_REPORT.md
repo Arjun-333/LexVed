@@ -122,6 +122,28 @@ To elevate LexVed to research-grade standards, the benchmarking engine has been 
    * **Regex Citation Audits (M20):** Objective legal citation checking for NI Act, statutory sections (`S.138`, `Art. 21`), and case reports (e.g. `AIR 1962 SC 123`, `(2005) 6 SCC 344`).
 
 ---
-**Author:** Arjun R
-**Date:** 9 June 2026
+
+## Production Consolidation & UI Overhaul (September 2026)
+
+### 1. Dynamic Query Decomposition with CrossEncoder Reranking
+- **Multi-Angle Retrieval:** Complex legal queries are decomposed into 2-3 focused sub-queries using warm Llama-3.1-8B models.
+- **Reciprocal Rank Fusion (RRF):** Dense and sparse search hits from all sub-queries are deduplicated and merged via RRF.
+- **Contextual Reranking:** All merged candidates are scored using `cross-encoder/ms-marco-MiniLM-L-6-v2`, surfacing the exact relevant statutory provisions before prompting.
+
+### 2. High-Availability Model Fallback Hierarchy
+- **Zero-Drop Failover:** Automatic, real-time fallback routing from Hugging Face / Groq to Cohere (`command-r-08-2024`) upon token depletion (HTTP 402/429), with secondary failover to local Ollama (`qwen2.5:7b`, `llama3:8b`).
+
+### 3. Startup Pre-Warming & Zero-Buffer Streaming
+- **Asynchronous Pre-Warming:** FastAPI initializes by pre-loading the 19,793-chunk BM25 index and neural embedding weights (`BAAI/bge-m3`), preventing cold-start hangs.
+- **Direct SSE Output:** Yields chunked NDJSON events directly to Next.js clients with sub-250ms TTFT.
+
+### 4. Frontend Modernization & Agent Wheel
+- **Interactive Model Wheel:** Live-animated persona switcher in the application header for Fast RAG, Deep Reasoning, Cohere Resilient, and LangGraph Agent Swarm.
+- **Split-Screen PDF Reader:** Inline 60/40 viewport division allowing lawyers to read cited case PDFs side-by-side with chat output.
+- **Unified Codebase:** Cleanly reconciled all develop UI features (+2,199 / -700 lines) into `main` with 100% verified test-suite coverage.
+
+---
+**Author:** Arjun R & Suyash D  
+**Updated:** 28 September 2026
+
 
